@@ -1,0 +1,89 @@
+name: Scrape old site pages (text + images)
+
+on:
+  push:
+    paths:
+      - ".github/workflows/scrape-site-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install beautifulsoup4
+      - name: Crawl every project page on mikegilbert.net
+        run: |
+          python3 - <<'PY'
+          import json, os, re, time, urllib.request
+          from bs4 import BeautifulSoup
+          BASE = "https://mikegilbert.net"
+          H = {"User-Agent": "Mozilla/5.0", "Referer": BASE + "/"}
+          def get(url, binary=False):
+              for a in range(3):
+                  try:
+                      with urllib.request.urlopen(urllib.request.Request(url, headers=H), timeout=60) as r:
+                          d = r.read()
+                          return d if binary else d.decode("utf-8", "replace")
+                  except Exception:
+                      time.sleep(2)
+              return None
+          def best(img):
+              ss = img.get("data-srcset") or img.get("srcset") or ""
+              c = [p.strip().split(" ")[0] for p in ss.split(",") if p.strip()]
+              return c[-1] if c else (img.get("data-src") or img.get("src"))
+          grids = ["main", "album-design", "animation", "video", "work"]
+          pages, order = {}, []
+          for g in grids:
+              soup = BeautifulSoup(get(f"{BASE}/{g}") or "", "html.parser")
+              for a in soup.select("a.project-cover"):
+                  slug = a.get("href", "").strip("/")
+                  if slug and slug not in pages:
+                      pages[slug] = {"grids": [g]}
+                      order.append(slug)
+                  elif slug:
+                      pages[slug]["grids"].append(g)
+          out = "site-pages"
+          for slug in order:
+              html = get(f"{BASE}/{slug}")
+              if not html:
+                  pages[slug]["error"] = "fetch failed"; continue
+              soup = BeautifulSoup(html, "html.parser")
+              t = soup.select_one("h1.title") or soup.title
+              pages[slug]["title"] = t.get_text(strip=True) if t else slug
+              blocks, n = [], 0
+              for m in soup.select(".project-module"):
+                  cls = " ".join(m.get("class", []))
+                  if "project-module-text" in cls:
+                      txt = m.get_text("\n", strip=True)
+                      if txt: blocks.append({"type": "text", "text": txt, "html": str(m.select_one(".rich-text") or m)})
+                  elif "project-module-image" in cls:
+                      img = m.find("img")
+                      if not img: continue
+                      url = best(img)
+                      if not url or "myportfolio" not in url: continue
+                      n += 1
+                      ext = ".png" if ".png" in url.split("?")[0] else ".jpg"
+                      path = f"{out}/{slug}/{n:02d}{ext}"
+                      os.makedirs(os.path.dirname(path), exist_ok=True)
+                      if not os.path.exists(path):
+                          d = get(url, binary=True)
+                          if d: open(path, "wb").write(d)
+                      blocks.append({"type": "image", "file": path, "url": url})
+                  elif "project-module-embed" in cls or m.find("iframe"):
+                      f = m.find("iframe")
+                      if f: blocks.append({"type": "embed", "src": f.get("src") or f.get("data-src")})
+              pages[slug]["blocks"] = blocks
+              print(slug, pages[slug]["title"], len(blocks))
+          json.dump({"order": order, "pages": pages}, open(f"{out}/pages.json", "w"), indent=1)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add site-pages
+          git diff --cached --quiet || git commit -m "Scrape old mikegilbert.net project pages (text + images)"
+          git push
