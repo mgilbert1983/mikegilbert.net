@@ -1,0 +1,59 @@
+name: Fetch portfolio archive images
+
+on:
+  push:
+    paths:
+      - "portfolio-archive/manifest.json"
+      - ".github/workflows/fetch-portfolio-archive.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download images into category/project folders
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.request
+          m = json.load(open("portfolio-archive/manifest.json"))
+          ok = fail = 0
+          failed = []
+          for it in m["images"]:
+              dest = os.path.join("portfolio-archive", it["path"])
+              if os.path.exists(dest) and os.path.getsize(dest) > 0:
+                  ok += 1
+                  continue
+              os.makedirs(os.path.dirname(dest), exist_ok=True)
+              for attempt in range(3):
+                  try:
+                      req = urllib.request.Request(it["url"], headers={"User-Agent": "Mozilla/5.0", "Referer": "https://mikegilbert.net/"})
+                      with urllib.request.urlopen(req, timeout=60) as r, open(dest, "wb") as f:
+                          f.write(r.read())
+                      ok += 1
+                      break
+                  except Exception as e:
+                      time.sleep(2)
+              else:
+                  fail += 1
+                  failed.append(it["path"])
+          lines = ["# Video links", ""]
+          for v in m["videos"]:
+              lines.append(f"- {v['project']}: {v['url']}")
+          open("portfolio-archive/video-links.md", "w").write("\n".join(lines) + "\n")
+          print(f"downloaded/present: {ok}  failed: {fail}")
+          if failed:
+              open("portfolio-archive/failed.txt", "w").write("\n".join(failed) + "\n")
+          PY
+
+      - name: Commit images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add portfolio-archive
+          git diff --cached --quiet || git commit -m "Add portfolio archive images from mikegilbert.net"
+          git push
