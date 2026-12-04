@@ -24,73 +24,42 @@
 /* Bold text is always blue */
 strong,b,.bold{color:#0669e0!important}
 
-/* ===== About page (matches the project pages: blue strips, long-shadow type, solid blue tiles) ===== */
-.about{--sp:clamp(36px,4.5vw,64px);--blue:#0669e0;--deep:#0150b8;--line:#e2e6ee;display:flex;flex-direction:column;gap:var(--sp)}
+/* One spacing value: identical space above and below every section */
+.about{--sp:clamp(32px,4.5vw,64px);display:flex;flex-direction:column;gap:var(--sp)}
 .about>*{margin:0}
-.ab-ico{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.about>.about-banners{margin-bottom:calc(clamp(12px,1.6vw,20px) - var(--sp))}
 
-/* section strip, same as project pages */
-.ab-strip{display:block;width:100%;height:auto;margin:0 0 clamp(18px,2vw,28px)}
+/* Descriptive text: full width, justified, hyphenated */
+.about .txt{width:100%;max-width:none;font-size:clamp(13px,1.15vw,17px);line-height:1.7;text-align:justify;text-justify:inter-word;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:6 3 3;overflow-wrap:break-word}
+.about .txt{font-weight:400}
+.about .txt+.txt{margin-top:1em}
+.about .txt.sum{font-weight:400;color:#0669e0}
 
-/* intro */
-.ab-intro{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.ab-name{margin:0 0 .5em;font-weight:900;font-size:clamp(26px,3vw,44px);letter-spacing:.06em;text-transform:uppercase;color:var(--blue)!important;line-height:1.05}
-.ab-role{display:block;margin-top:8px;font-size:clamp(12px,.95vw,14px);font-weight:700;letter-spacing:.18em;color:#111}
-.about .ab-lead{font-size:clamp(17px,1.45vw,21px);line-height:1.55;font-weight:500;color:#111;margin:0 0 1em;text-align:left!important;hyphens:none!important;letter-spacing:.005em}
-.about .ab-txt{font-size:clamp(14px,1.02vw,16px);line-height:1.75;color:#222!important;font-weight:400!important;margin:0;text-align:left!important;hyphens:none!important;letter-spacing:.005em}
-.ab-txt+.ab-txt{margin-top:1em}
+/* All section titles are blue (the parallax banner title stays white) */
+.about h2:not(.px-t){color:#0669e0!important}
 
-/* at a glance card */
-.ab-card{border:1px solid var(--line);box-shadow:0 10px 30px rgba(6,105,224,.08)}
-.ab-card h3{margin:0;padding:16px 20px;background:var(--blue);color:#fff;font-size:13px;font-weight:900;letter-spacing:.18em;text-transform:uppercase}
-.ab-card ul{list-style:none;margin:0;padding:6px 20px 10px}
-.ab-card li{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
-.ab-card li:last-child{border-bottom:0}
-.ab-card .ab-ico{color:var(--blue);margin-top:2px}
-.ab-card .k{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#6b7280}
-.ab-card .v{display:block;font-size:15px;font-weight:500;color:#111;line-height:1.4;margin-top:2px}
+/* Symbol-separated lists: centered, with a flanked title */
+.ch{display:flex;align-items:center;gap:clamp(14px,2vw,28px);margin-bottom:clamp(14px,1.8vw,24px)}
+.ch::after{content:"";flex:1;height:3px;background:#0669e0}
+.ch h2{margin:0;color:#0669e0;text-align:left;white-space:nowrap}
+.sep{list-style:none;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:.4em 0;text-align:center;line-height:1.5}
+.sep li{color:#000;transition:color .2s}
+.sep li:not(:last-child)::after{content:"/";margin:0 .7em;color:#0669e0;font-weight:900}
+.sep{font-size:clamp(13px,1.15vw,17px)}
+@media(hover:hover){.sep li:hover{color:#0669e0}}
 
-/* stat tiles: solid blue with the long-shadow numbers used across the site */
-.ab-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,.9vw,12px)}
-.ab-stat{position:relative;overflow:hidden;background:var(--blue);color:#fff;aspect-ratio:1.25/1;padding:clamp(14px,1.6vw,24px);display:flex;flex-direction:column;justify-content:space-between}
-.ab-stat .ab-ico{width:26px;height:26px;opacity:.9}
-.ab-stat .n{font-weight:900;font-size:clamp(34px,4.6vw,68px);line-height:.95;letter-spacing:.02em;text-shadow:-1px 1px 0 #0150b8,-2px 2px 0 #0150b8,-3px 3px 0 #0150b8,-4px 4px 0 #0150b8,-5px 5px 0 #0150b8,-6px 6px 0 #0150b8,-7px 7px 0 #0150b8,-8px 8px 0 #0150b8,-9px 9px 0 #0150b8,-10px 10px 0 #0150b8,-11px 11px 0 #0150b8,-12px 12px 0 #0150b8,-13px 13px 0 #0150b8,-14px 14px 0 #0150b8,-15px 15px 0 #0150b8,-16px 16px 0 #0150b8,-17px 17px 0 #0150b8,-18px 18px 0 #0150b8,-19px 19px 0 #0150b8,-20px 20px 0 #0150b8,-21px 21px 0 #0150b8,-22px 22px 0 #0150b8,-23px 23px 0 #0150b8,-24px 24px 0 #0150b8,-25px 25px 0 #0150b8,-26px 26px 0 #0150b8,-27px 27px 0 #0150b8,-28px 28px 0 #0150b8,-29px 29px 0 #0150b8,-30px 30px 0 #0150b8,-31px 31px 0 #0150b8,-32px 32px 0 #0150b8,-33px 33px 0 #0150b8,-34px 34px 0 #0150b8,-35px 35px 0 #0150b8,-36px 36px 0 #0150b8,-37px 37px 0 #0150b8,-38px 38px 0 #0150b8,-39px 39px 0 #0150b8,-40px 40px 0 #0150b8,-41px 41px 0 #0150b8,-42px 42px 0 #0150b8,-43px 43px 0 #0150b8,-44px 44px 0 #0150b8,-45px 45px 0 #0150b8,-46px 46px 0 #0150b8,-47px 47px 0 #0150b8,-48px 48px 0 #0150b8,-49px 49px 0 #0150b8,-50px 50px 0 #0150b8,-51px 51px 0 #0150b8,-52px 52px 0 #0150b8,-53px 53px 0 #0150b8,-54px 54px 0 #0150b8,-55px 55px 0 #0150b8,-56px 56px 0 #0150b8,-57px 57px 0 #0150b8,-58px 58px 0 #0150b8,-59px 59px 0 #0150b8,-60px 60px 0 #0150b8}
-.ab-stat .l{position:relative;font-size:clamp(11px,.9vw,13px);font-weight:700;letter-spacing:.16em;text-transform:uppercase}
-
-/* proficiency tiles: even gaps */
-.about .g4.w{gap:clamp(8px,.9vw,12px)}
-
-/* credit cards */
-.ab-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
-.ab-grid li{display:flex;align-items:center;gap:12px;min-height:58px;padding:12px 16px;border:1px solid var(--line);background:#fff;font-size:clamp(13px,1vw,15px);font-weight:500;line-height:1.3;color:#111;transition:background .2s,color .2s,border-color .2s,transform .2s}
-.ab-grid li .ab-ico{width:20px;height:20px;color:var(--blue);transition:color .2s}
-@media(hover:hover){.ab-grid li:hover{background:var(--blue);border-color:var(--blue);color:#fff;transform:translateY(-2px)}.ab-grid li:hover .ab-ico{color:#fff}}
-.ab-grid li.feat{border-color:var(--blue);border-width:2px}
-.ab-two{display:flex;flex-direction:column;gap:var(--sp)}
-.ab-grid.c3{grid-template-columns:repeat(3,1fr)}
-.ab-grid.c4{grid-template-columns:repeat(4,1fr)}
-.ab-chip{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.ab-chip li{padding:10px 16px;border:1px solid var(--line);font-size:clamp(13px,1vw,15px);font-weight:500;color:#111;transition:background .2s,color .2s,border-color .2s}
-@media(hover:hover){.ab-chip li:hover{background:var(--blue);border-color:var(--blue);color:#fff}}
-
-/* closing panel */
-.cta{position:relative;overflow:hidden;background:var(--blue);color:#fff;padding:clamp(28px,4.5vw,64px);display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
-.cta .big{margin:0;font-weight:900;font-size:clamp(26px,3.4vw,52px);line-height:1.02;letter-spacing:.04em;text-transform:uppercase;text-shadow:-1px 1px 0 #0150b8,-2px 2px 0 #0150b8,-3px 3px 0 #0150b8,-4px 4px 0 #0150b8,-5px 5px 0 #0150b8,-6px 6px 0 #0150b8,-7px 7px 0 #0150b8,-8px 8px 0 #0150b8,-9px 9px 0 #0150b8,-10px 10px 0 #0150b8,-11px 11px 0 #0150b8,-12px 12px 0 #0150b8,-13px 13px 0 #0150b8,-14px 14px 0 #0150b8,-15px 15px 0 #0150b8,-16px 16px 0 #0150b8,-17px 17px 0 #0150b8,-18px 18px 0 #0150b8,-19px 19px 0 #0150b8,-20px 20px 0 #0150b8,-21px 21px 0 #0150b8,-22px 22px 0 #0150b8,-23px 23px 0 #0150b8,-24px 24px 0 #0150b8,-25px 25px 0 #0150b8,-26px 26px 0 #0150b8,-27px 27px 0 #0150b8,-28px 28px 0 #0150b8,-29px 29px 0 #0150b8,-30px 30px 0 #0150b8,-31px 31px 0 #0150b8,-32px 32px 0 #0150b8,-33px 33px 0 #0150b8,-34px 34px 0 #0150b8,-35px 35px 0 #0150b8,-36px 36px 0 #0150b8,-37px 37px 0 #0150b8,-38px 38px 0 #0150b8,-39px 39px 0 #0150b8,-40px 40px 0 #0150b8,-41px 41px 0 #0150b8,-42px 42px 0 #0150b8,-43px 43px 0 #0150b8,-44px 44px 0 #0150b8,-45px 45px 0 #0150b8,-46px 46px 0 #0150b8,-47px 47px 0 #0150b8,-48px 48px 0 #0150b8,-49px 49px 0 #0150b8,-50px 50px 0 #0150b8,-51px 51px 0 #0150b8,-52px 52px 0 #0150b8,-53px 53px 0 #0150b8,-54px 54px 0 #0150b8,-55px 55px 0 #0150b8,-56px 56px 0 #0150b8,-57px 57px 0 #0150b8,-58px 58px 0 #0150b8,-59px 59px 0 #0150b8,-60px 60px 0 #0150b8}
-.about .cta .sub{text-align:left!important;hyphens:none!important;color:#fff!important;font-weight:400!important;position:relative;margin:clamp(14px,1.6vw,20px) 0 0;font-size:clamp(14px,1.05vw,16px);line-height:1.7;max-width:56ch}
-.cta .side{position:relative;display:flex;flex-direction:column;gap:12px}
-.cta .roles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.cta .roles li{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border:2px solid rgba(255,255,255,.8);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-align:center}
-.cta .roles .ab-ico{width:22px;height:22px}
-.cta-btn{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:var(--blue);text-decoration:none;padding:17px 24px;font-weight:900;font-size:clamp(13px,1.05vw,15px);letter-spacing:.16em;text-transform:uppercase;transition:background .2s,color .2s,gap .2s}
-.cta-btn:hover,.cta-btn:focus-visible{background:#000;color:#fff;gap:16px}
+/* Availability panel */
+.cta{background:#0669e0;color:#fff;padding:clamp(24px,4vw,56px);display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.cta .big{font-weight:900;font-size:clamp(18px,2.1vw,30px);line-height:1.25;letter-spacing:.06em;text-transform:uppercase;text-align:left}
+.cta .sub{margin-top:clamp(12px,1.6vw,20px);max-width:none;line-height:1.7;text-align:justify;text-justify:inter-word;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:6 3 3;overflow-wrap:break-word}
+.cta .side{display:flex;flex-direction:column;gap:14px}
+.cta .roles{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px}
+.cta .roles li{display:flex;align-items:center;justify-content:center;min-height:52px;padding:10px 12px;text-align:center;border:2px solid #fff;background:rgba(255,255,255,.14);color:#fff;font-weight:900;font-size:clamp(11px,.95vw,14px);line-height:1.2;letter-spacing:.14em;text-transform:uppercase;transition:background .2s,color .2s}
+@media(hover:hover){.cta .roles li:hover{background:#fff;color:#0669e0}}
+.cta-btn{display:block;text-align:center;background:#fff;color:#0669e0;text-decoration:none;padding:16px 24px;font-weight:900;font-size:clamp(13px,1.1vw,16px);letter-spacing:.14em;text-transform:uppercase;transition:background .2s,color .2s}
+.cta-btn:hover,.cta-btn:focus-visible{background:#000;color:#fff}
 .cta-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.ab-foot{border-top:1px solid var(--line);padding-top:18px;font-size:12px;letter-spacing:.06em;color:#777;margin-top:calc(var(--sp) * -.4)!important}
-
-@media(max-width:1000px){.ab-stats{grid-template-columns:repeat(2,1fr)}.ab-stat{aspect-ratio:1.6/1}.ab-grid.c4{grid-template-columns:repeat(2,1fr)}.ab-grid.c3{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:900px){.ab-intro,.cta,.ab-two{grid-template-columns:1fr}}
-@media(max-width:1000px){.ab-grid li:last-child:nth-child(odd){grid-column:1/-1}}
-@media(max-width:520px){.ab-grid,.ab-grid.c3,.ab-grid.c4{grid-template-columns:1fr 1fr}.ab-grid li{min-height:52px;padding:10px 12px;gap:10px;font-size:13px}.ab-grid li .ab-ico{width:17px;height:17px}}
-@media (prefers-reduced-motion:reduce){.ab-grid li{transition:none}}
+@media(max-width:900px){.cta{grid-template-columns:1fr}}
 
 /* Static + 2-layer parallax banner */
 .pbx{width:100%;max-width:2000px;padding:0;line-height:0;font-size:0}
@@ -181,33 +150,16 @@ update();
 })();
 </script>
 
-<!-- Intro -->
-<section class="ab-intro" aria-labelledby="h-bio">
-<div>
-<h2 class="ab-name" id="h-bio">Mike Gilbert<span class="ab-role">Animation &amp; Graphic Design Artist</span></h2>
-<p class="ab-lead">Vancouver-based animation and graphic design artist with 20+ years of experience across broadcast animation, graphic design, motion graphics, and digital media, with credits on <strong>Rick and Morty</strong>, <strong>My Little Pony: Friendship Is Magic</strong>, and <strong>Star Trek: Lower Decks</strong>.</p>
-<p class="ab-txt">Extensive expertise in visual development, 2D animation layout, illustration, art direction, typography, compositing, and high-end visual production. Combines a strong artistic sensibility with technical precision to develop compelling visuals, lead creative teams, oversee production workflows, and deliver exceptional work across television, entertainment, advertising, and commercial design.</p>
-<p class="ab-txt">Recognized for translating creative concepts into polished, production-ready assets, maintaining artistic consistency across complex projects, and meeting demanding production schedules. Experienced in leveraging emerging AI technologies alongside industry-standard Adobe Creative Cloud tools to expand creative possibilities and streamline production.</p>
-</div>
-<aside class="ab-card" aria-label="At a glance">
-<h3>At a glance</h3>
-<ul>
-<li><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><span class="k">Based in</span><span class="v">Vancouver, BC</span></span></li>
-<li><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><span class="k">Experience</span><span class="v">20+ years in broadcast animation &amp; design</span></span></li>
-<li><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="m2 13 10 5 10-5"/><path d="m2 17.5 10 5 10-5" opacity=".55"/></svg><span><span class="k">Focus</span><span class="v">2D layout, backgrounds, graphic design &amp; motion</span></span></li>
-<li><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="1.5"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M3 13h18"/></svg><span><span class="k">Available for</span><span class="v">Freelance, contract &amp; full-time</span></span></li>
-</ul>
-</aside>
+<!-- Biography -->
+<section aria-labelledby="h-bio">
+<div class="ch"><h2 id="h-bio">Mike Gilbert</h2></div>
+<p class="txt sum" lang="en">Vancouver-based animation and graphic design artist with 20+ years of experience across broadcast animation, graphic design, motion graphics, and digital media, with credits on Rick and Morty, My Little Pony: Friendship Is Magic, and Star Trek: Lower Decks. Available for freelance, contract, and full-time work.</p>
+<p class="txt" lang="en">Vancouver-Based Artist With 20+ Years of Professional Experience shaping visual content across broadcast animation, graphic design, motion graphics, and digital media. Extensive expertise in visual development, 2D animation layout, illustration, art direction, typography, compositing, and high-end visual production. Combines a strong artistic sensibility with technical precision to develop compelling visuals, lead creative teams, oversee production workflows, and deliver exceptional work across television, entertainment, advertising, and commercial design.</p>
+<p class="txt" lang="en">Recognized for translating creative concepts into polished, production-ready assets, maintaining artistic consistency across complex projects, and meeting demanding production schedules. Experienced in leveraging emerging AI technologies alongside industry-standard Adobe Creative Cloud tools to expand creative possibilities and streamline production.</p>
 </section>
 
-<!-- Stats -->
-<div class="ab-stats" role="list">
-<div class="ab-stat" role="listitem"><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="n">20+</span><span class="l">Years in production</span></div>
-<div class="ab-stat" role="listitem"><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="m9 2 3 4 3-4"/><path d="M8 21h8"/></svg><span class="n">21</span><span class="l">Productions</span></div>
-<div class="ab-stat" role="listitem"><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l6-4v4l6-4v4l6-4v16z"/><path d="M7 17h2M11 17h2M15 17h2"/></svg><span class="n">7+</span><span class="l">Studios</span></div>
-<div class="ab-stat" role="listitem"><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span class="n">16</span><span class="l">Clients &amp; networks</span></div>
-</div>
 
+    
 <!-- Parallax banner (reusable: change the text and the background image) -->
 <div class="px px-half px-left" data-parallax>
 <div class="px-bg" style="background-image:url(images/parallax_banner.jpg)"></div>
@@ -251,84 +203,90 @@ update();
 </div>
 
 <!-- Productions -->
-<section aria-label="Productions">
-<img class="ab-strip" src="../assets/img/strips/productions.webp" width="2000" height="115" alt="Productions" loading="lazy" decoding="async">
-<ul class="ab-grid c3">
-<li class="feat"><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>Rick and Morty</span></li>
-<li class="feat"><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>My Little Pony: Friendship Is Magic</span></li>
-<li class="feat"><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>Star Trek: Lower Decks</span></li>
-<li class="feat"><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>Ren &amp; Stimpy</span></li>
-<li class=""><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="m9 2 3 4 3-4"/><path d="M8 21h8"/></svg><span>Curious George</span></li>
-<li class=""><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="m9 2 3 4 3-4"/><path d="M8 21h8"/></svg><span>Cleopatra in Space</span></li>
-<li class=""><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="m9 2 3 4 3-4"/><path d="M8 21h8"/></svg><span>Carol &amp; the End of the World</span></li>
-<li class=""><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="m9 2 3 4 3-4"/><path d="M8 21h8"/></svg><span>Polly Pocket</span></li>
-<li class=""><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="m9 2 3 4 3-4"/><path d="M8 21h8"/></svg><span>Trailer Park Boys: Greasy Money</span></li>
-<li class=""><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="m9 2 3 4 3-4"/><path d="M8 21h8"/></svg><span>It’s Always Sunny: The Gang Goes Mobile</span></li>
-<li class=""><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="m9 2 3 4 3-4"/><path d="M8 21h8"/></svg><span>Archibald’s Next Big Thing</span></li>
-<li class=""><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="m9 2 3 4 3-4"/><path d="M8 21h8"/></svg><span>Yin Yang Yo!</span></li>
-<li class=""><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="m9 2 3 4 3-4"/><path d="M8 21h8"/></svg><span>George of the Jungle</span></li>
-<li class=""><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="m9 2 3 4 3-4"/><path d="M8 21h8"/></svg><span>Ricky Sprockets: Showbiz Boy</span></li>
-<li class=""><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="m9 2 3 4 3-4"/><path d="M8 21h8"/></svg><span>Class of the Titans</span></li>
-<li class=""><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="m9 2 3 4 3-4"/><path d="M8 21h8"/></svg><span>Happy Tree Friends</span></li>
-<li class=""><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="m9 2 3 4 3-4"/><path d="M8 21h8"/></svg><span>Birdgirl</span></li>
-<li class=""><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="m9 2 3 4 3-4"/><path d="M8 21h8"/></svg><span>Jam Van</span></li>
-<li class=""><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="m9 2 3 4 3-4"/><path d="M8 21h8"/></svg><span>The New Ruff Ruffman Show!</span></li>
-<li class=""><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="m9 2 3 4 3-4"/><path d="M8 21h8"/></svg><span>Plum Landing</span></li>
-<li class=""><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="m9 2 3 4 3-4"/><path d="M8 21h8"/></svg><span>Ella the Elephant</span></li>
+<section aria-labelledby="h-prod">
+<div class="ch"><h2 id="h-prod">Productions</h2></div>
+<ul class="sep">
+<li>Rick and Morty</li>
+<li>My Little Pony: Friendship Is Magic</li>
+<li>Star Trek: Lower Decks</li>
+<li>Ren &amp; Stimpy</li>
+<li>Curious George</li>
+<li>Cleopatra in Space</li>
+<li>Carol &amp; the End of the World</li>
+<li>Polly Pocket</li>
+<li>Trailer Park Boys: Greasy Money</li>
+<li>It’s Always Sunny: The Gang Goes Mobile</li>
+<li>Archibald’s Next Big Thing</li>
+<li>Yin Yang Yo!</li>
+<li>George of the Jungle</li>
+<li>Ricky Sprockets: Showbiz Boy</li>
+<li>Class of the Titans</li>
+<li>Happy Tree Friends</li>
+<li>Birdgirl</li>
+<li>Jam Van</li>
+<li>The New Ruff Ruffman Show!</li>
+<li>Plum Landing</li>
+<li>Ella the Elephant</li>
 </ul>
 </section>
 
-<!-- Studios and clients -->
-<div class="ab-two">
-<section aria-label="Studios">
-<img class="ab-strip" src="../assets/img/strips/studios.webp" width="2000" height="115" alt="Studios" loading="lazy" decoding="async">
-<ul class="ab-grid c4">
-<li><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l6-4v4l6-4v4l6-4v16z"/><path d="M7 17h2M11 17h2M15 17h2"/></svg><span>Atomic Cartoons</span></li>
-<li><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l6-4v4l6-4v4l6-4v16z"/><path d="M7 17h2M11 17h2M15 17h2"/></svg><span>Wildbrain</span></li>
-<li><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l6-4v4l6-4v4l6-4v16z"/><path d="M7 17h2M11 17h2M15 17h2"/></svg><span>Bardel Entertainment</span></li>
-<li><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l6-4v4l6-4v4l6-4v16z"/><path d="M7 17h2M11 17h2M15 17h2"/></svg><span>Titmouse Animation</span></li>
-<li><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l6-4v4l6-4v4l6-4v16z"/><path d="M7 17h2M11 17h2M15 17h2"/></svg><span>Global Mechanic</span></li>
-<li><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l6-4v4l6-4v4l6-4v16z"/><path d="M7 17h2M11 17h2M15 17h2"/></svg><span>Awesome, Inc.</span></li>
-<li><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l6-4v4l6-4v4l6-4v16z"/><path d="M7 17h2M11 17h2M15 17h2"/></svg><span>Mercury Filmworks</span></li>
-<li><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></svg><span>And others</span></li>
+<!-- Studios -->
+<section aria-labelledby="h-stu">
+<div class="ch"><h2 id="h-stu">Studios</h2></div>
+<ul class="sep">
+<li>Atomic Cartoons</li>
+<li>Wildbrain</li>
+<li>Bardel Entertainment</li>
+<li>Titmouse Animation</li>
+<li>Global Mechanic</li>
+<li>Awesome, Inc.</li>
+<li>Mercury Filmworks</li>
+<li>+ others</li>
 </ul>
 </section>
-<section aria-label="Clients">
-<img class="ab-strip" src="../assets/img/strips/clients.webp" width="2000" height="115" alt="Clients" loading="lazy" decoding="async">
-<ul class="ab-grid c4">
-<li><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>Netflix</span></li>
-<li><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>MTV</span></li>
-<li><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>YouTube Originals</span></li>
-<li><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>Hasbro</span></li>
-<li><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>Adult Swim</span></li>
-<li><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>Crave</span></li>
-<li><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>FX</span></li>
-<li><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>Dreamworks Animation</span></li>
-<li><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>Nestlé</span></li>
-<li><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>Unilever</span></li>
-<li><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>CBS</span></li>
-<li><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>YTV</span></li>
-<li><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>Mattel</span></li>
-<li><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>PBS/WGBH</span></li>
-<li><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>Jetix</span></li>
-<li><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>Bullwinkle</span></li>
+
+<!-- Clients -->
+<section aria-labelledby="h-cli">
+<div class="ch"><h2 id="h-cli">Clients</h2></div>
+<ul class="sep">
+<li>Netflix</li>
+<li>MTV</li>
+<li>YouTube Originals</li>
+<li>Hasbro</li>
+<li>Adult Swim</li>
+<li>Crave</li>
+<li>FX</li>
+<li>Dreamworks Animation</li>
+<li>Nestlé</li>
+<li>Unilever</li>
+<li>CBS</li>
+<li>YTV</li>
+<li>Mattel</li>
+<li>PBS/WGBH</li>
+<li>Jetix</li>
+<li>Bullwinkle</li>
 </ul>
 </section>
+
+<div class="ro a33">
+<img class="s" src="images/image-009_static.jpg" width="2000" height="600" alt="Image 9" loading="lazy" decoding="async">
+<img class="r" src="images/image-009_rollover.jpg" width="2000" height="600" alt="" loading="lazy" decoding="async">
 </div>
 
-<!-- Availability -->
+<!-- Freelance availability -->
 <section class="cta" aria-labelledby="h-avail">
 <div>
-<p class="big" id="h-avail">Let's work<br>together</p>
-<p class="sub">Currently available for freelance, contract, and full-time work across animation, graphic design, motion graphics, and digital media, for entertainment, broadcast, advertising, and commercial projects.</p>
+<p class="big" id="h-avail">Currently available for freelance, contract, and full-time opportunities.</p>
+<p class="sub" lang="en">Opportunities span animation, graphic design, motion graphics, and digital media. Open to joining creative teams, supporting ongoing productions, or taking on individual projects requiring a skilled and adaptable creative professional. Welcoming new collaborations, commissions, and opportunities across the entertainment, broadcast, advertising, and commercial sectors.</p>
 </div>
 <div class="side">
-<ul class="roles"><li><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11a2.1 2.1 0 0 0-3-3L5 16l-1 4z"/><path d="M14 6l3 3"/></svg>Freelance</li><li><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>Contract</li><li><svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="1.5"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M3 13h18"/></svg>Full-time</li></ul>
-<a class="cta-btn" href="../contact/index.html">Get in touch <svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+<ul class="roles"><li>Freelance</li><li>Contract</li><li>Full-time</li></ul>
+<a class="cta-btn" href="../contact/index.html">Get in touch</a>
 </div>
 </section>
 
-<footer class="ab-foot">
+<footer>
+<hr>
 <p>&copy; 2026 Mike Gilbert. All rights reserved.</p>
 </footer>
 
