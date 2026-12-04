@@ -89,5 +89,19 @@
     "width": 203,
     "height": 130,
     "scale": 1.24
+  },
+  "crave": {
+    "name": "Crave",
+    "file": "crave.webp",
+    "width": 694,
+    "height": 123,
+    "scale": 0.65
+  },
+  "atomic-cartoons": {
+    "name": "Atomic Cartoons",
+    "file": "atomic-cartoons.webp",
+    "width": 338,
+    "height": 300,
+    "scale": 1.3
   }
 }
