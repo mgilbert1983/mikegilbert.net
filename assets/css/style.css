@@ -329,3 +329,15 @@ html body .wrap > main > .pn > a.n > svg{transform:none}
   html body .wrap > main > .pn > a.n:hover > svg,html body .wrap > main > .pn > a.n:focus-visible > svg{transform:scale(1.1);background:#0148a0}
 }
 @media (max-width:560px){html body .wrap > main > .pn > a > svg{width:12px;height:22px;max-width:12px}}
+/* Footer always sits at the bottom of the screen, even on short pages, and clears rounded screen corners / notches */
+.wrap{min-height:100vh;min-height:100dvh;
+  padding-left:max(clamp(14px,2vw,30px),env(safe-area-inset-left));padding-right:max(clamp(14px,2vw,30px),env(safe-area-inset-right));
+  padding-bottom:max(clamp(14px,2vw,30px),calc(env(safe-area-inset-bottom) + 10px))}
+.wrap > main{display:flex;flex-direction:column;min-width:0}
+.wrap > main > .rs-project-footer{margin-top:auto}
+.wrap > main > :not(.rs-project-footer):nth-last-child(2){margin-bottom:clamp(20px,2.4vw,36px)}
+@media(max-width:760px){
+  .wrap{grid-template-rows:auto 1fr;padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+  html body .rs-project-footer{height:auto;min-height:44px;padding:8px max(14px,env(safe-area-inset-left)) 8px 14px;gap:10px;border-radius:0}
+  html body .rs-project-footer .rs-footer-copyright{white-space:normal;line-height:1.35}
+}
