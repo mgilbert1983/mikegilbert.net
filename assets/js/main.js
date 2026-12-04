@@ -1,7 +1,13 @@
 const b=document.querySelector('.mt'),n=document.getElementById('nav');
 b.onclick=()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)};
 const f=document.getElementById('cf');
-if(f)f.onsubmit=async e=>{e.preventDefault();const s=document.getElementById('st');s.textContent='Sending...';
+if(f)f.onsubmit=async e=>{e.preventDefault();const s=document.getElementById('st');
+if(/YOUR_FORM_ID/.test(f.action)){/* no form service connected yet: hand the message to the visitor's email app */
+const d=new FormData(f),g=k=>(d.get(k)||'').toString().trim(),i=d.getAll('interests').join(', ');
+const body=(i?'Interested in: '+i+'\n':'')+(g('company')?'Studio / company: '+g('company')+'\n':'')+'\n'+g('message')+'\n\n'+g('name')+'\n'+g('email');
+location.href='mailto:mgilbert1983@gmail.com?subject='+encodeURIComponent(g('_subject')||'Website enquiry from '+g('name'))+'&body='+encodeURIComponent(body);
+s.textContent='Opening your email app\u2026 If nothing happens, email mgilbert1983@gmail.com.';return}
+s.textContent='Sending...';
 try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
 if(r.ok){f.reset();s.textContent='Message sent. Thank you.'}else throw 0}catch(_){s.textContent='Message failed. Please email me directly.'}};
 /* extras: video rollovers, lightbox, scroll reveal */

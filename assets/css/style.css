@@ -347,3 +347,15 @@ html body .wrap > main > .pn > a.n > svg{transform:none}
 html body .co.logos img.lg{display:block;width:auto;height:calc(var(--lh) * var(--r,1));max-width:none;object-fit:contain}
 /* Body copy: left-aligned (ragged right) so word spacing stays even at every screen width; lines are balanced to avoid orphans */
 html body main p,html body .about .txt,html body .cta .sub{text-align:left!important;text-justify:auto;word-spacing:normal;text-wrap:pretty}
+
+/* Animation page: link card to the recruiter portfolio */
+.pf-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"k go" "t go" "d go";column-gap:20px;align-items:center;margin:0 0 clamp(8px,1.2vw,18px);padding:clamp(16px,2vw,26px) clamp(18px,2.4vw,32px);background:#0669e0;color:#fff;text-decoration:none;overflow:hidden;transition:background .25s ease}
+.pf-card::before{content:"";position:absolute;inset:0;background:linear-gradient(225deg,transparent 55%,rgba(1,72,160,.55) 55%);pointer-events:none}
+.pf-card>*{position:relative}
+.pf-card-k{grid-area:k;font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
+.pf-card-t{grid-area:t;font-weight:900;font-size:clamp(18px,2.2vw,30px);letter-spacing:.04em;text-transform:uppercase;line-height:1.15;margin:4px 0}
+.pf-card-d{grid-area:d;font-size:12px;letter-spacing:.06em;line-height:1.5;opacity:.92}
+.pf-card-go{grid-area:go;display:grid;place-items:center;width:44px;height:44px;border:2px solid #fff;border-radius:50%}
+.pf-card-go svg{width:9px;height:15px;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.pf-card:hover{background:#0148a0}.pf-card:hover .pf-card-go svg{transform:translateX(3px) scale(1.1)}}
+@media(max-width:760px){.pf-card-d{display:none}}
