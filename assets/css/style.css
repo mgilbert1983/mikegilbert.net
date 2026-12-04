@@ -110,3 +110,30 @@ header .home img{transition:opacity .3s ease}
 header .home .hb-a{opacity:1}
 header .home .hb-b{opacity:0}
 @media (hover:hover){header .home:hover .hb-a,header .home:focus-visible .hb-a{opacity:0}header .home:hover .hb-b,header .home:focus-visible .hb-b{opacity:1}}
+
+/* ===== Menu finesse =====
+   Hover: a blue band sweeps in behind the label, its leading edge cut on the same 45° angle as the
+   site's long shadows. The label turns white exactly where the band passes (same timing, same angle),
+   then settles with a short long-shadow. Leaving plays it in reverse.
+   Phones: items glide in along the same diagonal, one after another. */
+nav a{--nc:var(--g,#222);--band:var(--p,#0669e0);position:relative;display:inline-block;padding:.04em .5em .04em .9em;margin-right:-.5em;
+  color:transparent!important;-webkit-text-fill-color:transparent;
+  background-image:linear-gradient(135deg,var(--nc) 50%,#fff 50%),linear-gradient(135deg,transparent 50%,var(--band) 50%);
+  background-size:260% 100%,260% 100%;background-position:0 0,0 0;background-repeat:no-repeat;
+  -webkit-background-clip:text,padding-box;background-clip:text,padding-box;
+  transition:background-position .38s cubic-bezier(.65,0,.35,1),filter .15s ease}
+nav a.on{--nc:var(--p,#0669e0)}
+@media (hover:hover){
+  nav a:hover,nav a:focus-visible{background-position:100% 0,100% 0;filter:drop-shadow(-1px 1px 0 #0150b8) drop-shadow(-1px 1px 0 #0150b8) drop-shadow(-1px 1px 0 #0150b8);
+    transition:background-position .38s cubic-bezier(.65,0,.35,1),filter .2s ease .3s}
+}
+nav a:focus-visible{outline:none}
+/* current page: a short slanted blue tab after the label */
+nav a.on::after{content:"";position:absolute;right:-.2em;top:50%;width:.32em;height:.9em;transform:translateY(-50%) skewX(-45deg);background:var(--p,#0669e0);transition:opacity .2s}
+nav a.on:hover::after{opacity:0}
+/* phone menu: items glide in along the diagonal */
+@keyframes mg-nav-in{from{opacity:0;transform:translate3d(-28px,22px,0)}to{opacity:1;transform:none}}
+nav.open a{animation:mg-nav-in .5s cubic-bezier(.2,.7,.2,1) both}
+nav.open a:nth-child(2){animation-delay:.05s}nav.open a:nth-child(3){animation-delay:.1s}
+nav.open a:nth-child(4){animation-delay:.15s}nav.open a:nth-child(5){animation-delay:.2s}nav.open a:nth-child(6){animation-delay:.25s}
+@media (prefers-reduced-motion:reduce){nav a{transition:none}nav.open a{animation:none}}
