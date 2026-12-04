@@ -105,6 +105,9 @@ width: 100%;
     margin: 0 3px;
 }
 
+/* Sidebar is exactly one tile wide, so the Home button matches the project tiles;
+   the wider gap keeps a break between the sidebar and the grid. */
+@media(min-width:761px){.wrap{grid-template-columns:calc((100% - clamp(20px,2.4vw,36px) - 3*clamp(8px,1.2vw,18px))/5) 1fr}}
 /* Home button rollover (matches the Ren & Stimpy page) */
 header .home img{transition:opacity .3s ease}
 header .home .hb-a{opacity:1}
