@@ -1,0 +1,22 @@
+name: Fetch project pages HTML via jina
+on:
+  push:
+    paths: [".github/workflows/fetch-pages-html.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p site-html/pages
+          for s in 99bottles-nft album-covers archibalds-next-big-thing-01 birdgirl birdgirl-01 carol-the-end-of-the-world carol-the-end-of-the-world-01 copy-of-2020 copy-of-fiero copy-of-its-always-sunny-the-gang-goes-mobile copy-of-its-always-sunny-the-gang-goes-mobile-2 copy-of-kool-keith-kutmasta-kurt-your-mom-is-my-wife copy-of-lionheart copy-of-lord-diamonds-roberts-quest copy-of-rushden-diamonds-cizeta copy-of-substance-abuse-overproof copy-of-substance-abuse-profitless-thoughts copy-of-tank-gawd-microphone-deflection copy-of-trailer-park-boys-greasy-money copy-of-use-your-illusion-iii dr-dooom2 dr-octotron dr-octotron-01 easy-does-it-club el-dorado-driven facebook-banners fiero instagram-livestream-concert-2020 jam-van-01 kool-keith-kutmasta-kurt-your-mom-is-my-wife lank-the-process-in-the-progress logos-branding michael-rushden-hulk-hogan-cologne-7-inch michael-rushden-ill-be-back-7-inch music-video-stokley-carmichael oliver plum-landing plum-landing-01 retromastas rick-morty rick-morty-01 roberts-quest rushden-diamonds-2010 rushden-diamonds-2020 rushden-diamonds-cizeta rushden-diamonds-tuxedos-on-the-boulevard-7-inch rushden-diamonds-whos-best ssundee substance-abuse-overproof substance-abuse-profitless-thoughts the-morning-after the-ruff-ruffman-show-01 trailer-park-boys-greasy-money-01 ultra-big-time-30th-anniversary untitled-project-0021 ww4-1; do
+            curl -sL -H "X-Respond-With: html" "https://r.jina.ai/https://mikegilbert.net/$s" -o site-html/pages/$s.html -w "$s %{http_code} %{size_download}\n" || true
+            sleep 1.5
+          done
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add site-html && (git diff --cached --quiet || git commit -m "Fetch project pages HTML") && git pull --rebase && git push
