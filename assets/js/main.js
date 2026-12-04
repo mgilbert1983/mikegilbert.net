@@ -27,3 +27,8 @@ if(document.body.classList.contains('proj')&&'IntersectionObserver'in window&&!m
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
 q('main>*:nth-child(n+3):not(footer)').forEach(e=>{e.classList.add('rv');io.observe(e)})}
 }
+
+/* Footer copyright: always shows the current year, so it rolls over on January 1st by itself. */
+(function(){var y=String(new Date().getFullYear());
+  document.querySelectorAll(".rs-footer-copyright").forEach(function(p){
+    p.textContent=p.textContent.replace(/\b(19|20)\d{2}\b/,y);});})();
