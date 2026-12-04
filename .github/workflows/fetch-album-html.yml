@@ -16,6 +16,7 @@ jobs:
           curl -sL -A "$UA" "https://mikegilbert.net/album-design" -o site-html/direct.html -w "direct %{http_code}\n" || true
           curl -sL "https://web.archive.org/web/2026id_/https://mikegilbert.net/album-design" -o site-html/wayback.html -w "wayback %{http_code}\n" || true
           curl -sL -H "X-Respond-With: html" -H "X-User-Agent: $UA" "https://r.jina.ai/https://mikegilbert.net/album-design" -o site-html/jina.html -w "jina %{http_code}\n" || true
+          for g in main animation work video; do curl -sL -H "X-Respond-With: html" -H "X-User-Agent: $UA" "https://r.jina.ai/https://mikegilbert.net/$g" -o site-html/jina-$g.html -w "jina-$g %{http_code}\n" || true; sleep 2; done
           ls -la site-html
           for f in site-html/*.html; do echo "$f covers: $(grep -o 'project-cover' $f | wc -l)  sources: $(grep -o '<source' $f | wc -l)"; done
       - run: |
