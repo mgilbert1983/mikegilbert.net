@@ -297,3 +297,11 @@ nav.open a:nth-child(4){animation-delay:.15s}nav.open a:nth-child(5){animation-d
 }
 /* breathing room above the footer on category/about/contact pages (project pages keep project.css spacing) */
 .rs-project-footer{margin-top:clamp(20px,2.4vw,36px)}
+/* Footer rollovers: icons and signature stay white and fade to 80% on hover, back to 100% on release.
+   (Selectors carry html body so they also win over the per-page copies of the footer styles.) */
+html body .rs-footer-social,html body .rs-footer-logo img{opacity:1;
+  transition:transform .25s cubic-bezier(.2,.85,.25,1.35),opacity .3s ease}
+@media (hover:hover){
+  html body .rs-footer-social:hover,html body .rs-footer-social:focus-visible{color:#fff;opacity:.8}
+  html body .rs-footer-logo:hover img,html body .rs-footer-logo:focus-visible img{filter:brightness(0) invert(1);opacity:.8}
+}
