@@ -357,3 +357,5 @@ html body .co.logos img.lg{display:block;width:auto;height:calc(var(--lh) * var(
   html body .rs-project-footer{height:auto;min-height:44px;padding:8px max(14px,env(safe-area-inset-left)) 8px 14px;gap:10px;border-radius:0}
   html body .rs-project-footer .rs-footer-copyright{white-space:normal;line-height:1.35}
 }
+/* Body copy: left-aligned (ragged right) so word spacing stays even at every screen width; lines are balanced to avoid orphans */
+html body main p,html body .about .txt,html body .cta .sub{text-align:left!important;text-justify:auto;word-spacing:normal;text-wrap:pretty}
