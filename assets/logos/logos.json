@@ -2,9 +2,9 @@
   "dreamworks": {
     "name": "DreamWorks Animation",
     "file": "dreamworks.webp",
-    "width": 707,
-    "height": 85,
-    "scale": 0.54
+    "width": 667,
+    "height": 86,
+    "scale": 0.56
   },
   "titmouse": {
     "name": "Titmouse",
@@ -24,15 +24,15 @@
     "name": "Global Mechanic",
     "file": "global-mechanic.webp",
     "width": 650,
-    "height": 75,
-    "scale": 0.53
+    "height": 74,
+    "scale": 0.52
   },
   "netflix": {
     "name": "Netflix",
     "file": "netflix.webp",
-    "width": 354,
-    "height": 98,
-    "scale": 0.82
+    "width": 352,
+    "height": 97,
+    "scale": 0.81
   },
   "bardel": {
     "name": "Bardel Entertainment",
@@ -44,21 +44,21 @@
   "fx": {
     "name": "FX",
     "file": "fx.webp",
-    "width": 223,
-    "height": 135,
-    "scale": 1.21
+    "width": 222,
+    "height": 134,
+    "scale": 1.2
   },
   "east-side-games": {
     "name": "East Side Games",
     "file": "east-side-games.webp",
-    "width": 280,
+    "width": 279,
     "height": 169,
-    "scale": 1.2
+    "scale": 1.21
   },
   "youtube-originals": {
     "name": "YouTube Originals",
     "file": "youtube-originals.webp",
-    "width": 606,
+    "width": 605,
     "height": 95,
     "scale": 0.61
   },
@@ -72,9 +72,9 @@
   "pbs-kids": {
     "name": "PBS Kids",
     "file": "pbs-kids.webp",
-    "width": 270,
-    "height": 158,
-    "scale": 1.19
+    "width": 266,
+    "height": 155,
+    "scale": 1.18
   },
   "mtv": {
     "name": "MTV",
@@ -93,15 +93,29 @@
   "crave": {
     "name": "Crave",
     "file": "crave.webp",
-    "width": 694,
-    "height": 123,
+    "width": 354,
+    "height": 63,
     "scale": 0.65
   },
-  "atomic-cartoons": {
+  "showcase": {
+    "name": "Showcase",
+    "file": "showcase.webp",
+    "width": 276,
+    "height": 163,
+    "scale": 1.19
+  },
+  "atomiccartoons": {
     "name": "Atomic Cartoons",
-    "file": "atomic-cartoons.webp",
-    "width": 338,
-    "height": 300,
+    "file": "atomiccartoons.webp",
+    "width": 180,
+    "height": 159,
     "scale": 1.3
+  },
+  "awesomeinc": {
+    "name": "Awesome Inc",
+    "file": "awesomeinc.webp",
+    "width": 283,
+    "height": 169,
+    "scale": 1.2
   }
 }
