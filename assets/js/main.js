@@ -32,3 +32,29 @@ q('main>*:nth-child(n+3):not(footer)').forEach(e=>{e.classList.add('rv');io.obse
 (function(){var y=String(new Date().getFullYear());
   document.querySelectorAll(".rs-footer-copyright").forEach(function(p){
     p.textContent=p.textContent.replace(/\b(19|20)\d{2}\b/,y);});})();
+
+/* Footer signature: stays blank until the visitor reaches the very bottom of the page, then
+   writes itself once and stays on the finished signature. */
+(function(){
+  var imgs=[].slice.call(document.querySelectorAll(".rs-footer-logo img"));
+  if(!imgs.length)return;
+  var me=document.currentScript&&document.currentScript.src||location.href;
+  var once=new URL("../img/mike-signature-once.webp",me).href;
+  var end=new URL("../img/mike-signature-end.webp",me).href;
+  var blank="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='170'/%3E";
+  imgs.forEach(function(i){i.removeAttribute("loading");i.width=360;i.height=170;});
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){imgs.forEach(function(i){i.src=end;});return;}
+  imgs.forEach(function(i){i.src=blank;});
+  try{fetch(once).catch(function(){});}catch(e){}   /* warm the cache so it starts instantly */
+  var done=false;
+  function check(){
+    if(done)return;
+    var d=document.documentElement;
+    if(window.scrollY+window.innerHeight>=d.scrollHeight-4){
+      done=true;window.removeEventListener("scroll",check);window.removeEventListener("resize",check);
+      imgs.forEach(function(i){i.src=once;});
+    }
+  }
+  window.addEventListener("scroll",check,{passive:true});window.addEventListener("resize",check);
+  window.addEventListener("load",check);check();
+})();
