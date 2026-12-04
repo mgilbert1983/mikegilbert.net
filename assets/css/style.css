@@ -111,36 +111,27 @@ header .home .hb-a{opacity:1}
 header .home .hb-b{opacity:0}
 @media (hover:hover){header .home:hover .hb-a,header .home:focus-visible .hb-a{opacity:0}header .home:hover .hb-b,header .home:focus-visible .hb-b{opacity:1}}
 
-/* ===== Menu finesse =====
-   Hover: a blue band sweeps in behind the label, its leading edge cut on the same 45° angle as the
-   site's long shadows. The label turns white exactly where the band passes (same timing, same angle),
-   then settles with a short long-shadow. Leaving plays it in reverse.
-   Phones: items glide in along the same diagonal, one after another. */
-nav a{--nc:var(--g,#222);--band:var(--p,#0669e0);position:relative;display:inline-block;padding:.04em .5em .04em .9em;margin-right:-.5em;
-  color:transparent!important;-webkit-text-fill-color:transparent;
-  background-image:linear-gradient(135deg,var(--nc) 50%,#fff 50%),linear-gradient(135deg,transparent 50%,var(--band) 50%);
-  background-size:260% 100%,260% 100%;background-position:0 0,0 0;background-repeat:no-repeat;
-  -webkit-background-clip:text,padding-box;background-clip:text,padding-box;
-  transition:background-position .38s cubic-bezier(.65,0,.35,1),filter .15s ease}
-nav a.on{--nc:var(--p,#0669e0)}
+/* Menu (desktop): a thin blue underline draws in from right to left on hover and carries on
+   out to the left on release. A blue four-point star marks the current page; on hover the star
+   fades in, grows 7% and spins once (ease-out). On the current page it just spins once.
+   Phones: items glide in along the diagonal, one after another. */
+nav a{position:relative;display:inline-block;padding:.04em 0 .04em 1.3em;white-space:nowrap;transition:color .3s ease}
+nav a::before{content:"";position:absolute;left:1.3em;right:.14em;bottom:.1em;height:1.5px;background:var(--p,#0669e0);
+  transform:scaleX(0);transform-origin:0 50%;transition:transform .45s cubic-bezier(.65,0,.35,1)}
+nav a::after{content:"";position:absolute;left:0;top:50%;width:.72em;height:.72em;margin-top:-.36em;
+  background:url(../img/star.svg) center/contain no-repeat;opacity:0;scale:.6;rotate:0deg;
+  transition:opacity .25s ease,scale .5s cubic-bezier(.16,1,.3,1)}
+nav a.on::after{opacity:1;scale:1}
+@keyframes mg-star-spin{from{rotate:0deg}to{rotate:360deg}}
 @media (hover:hover){
-  nav a:hover,nav a:focus-visible{background-position:100% 0,100% 0;filter:drop-shadow(-1px 1px 0 #0150b8) drop-shadow(-1px 1px 0 #0150b8) drop-shadow(-1px 1px 0 #0150b8);
-    transition:background-position .38s cubic-bezier(.65,0,.35,1),filter .2s ease .3s}
+  nav a:hover::before,nav a:focus-visible::before{transform:scaleX(1);transform-origin:100% 50%}
+  nav a:hover::after,nav a:focus-visible::after{opacity:1;scale:1.07;animation:mg-star-spin .8s cubic-bezier(.16,1,.3,1)}
+  nav a.on:hover::after,nav a.on:focus-visible::after{scale:1}
 }
 nav a:focus-visible{outline:none}
-/* star marker: shown on the current page and on hover; grows 7% and spins a full turn (ease-out) */
-nav a::after{content:"";position:absolute;top:50%;width:.72em;height:.72em;margin-top:-.38em;
-  background:url(../img/star.svg) center/contain no-repeat;opacity:0;transform:scale(.6) rotate(0deg);
-  transition:opacity .25s ease,transform .7s cubic-bezier(.16,1,.3,1)}
-nav a.on::after{opacity:1;transform:scale(1) rotate(0deg)}
-@media (hover:hover){nav a:hover::after,nav a:focus-visible::after{opacity:1;transform:scale(1.07) rotate(360deg)}}
-/* star sits inside the band, a space before the label; white while the band is over it */
-nav a{padding-left:2.25em;white-space:nowrap}
-nav a::after{left:1.05em}
-@media (hover:hover){nav a:hover::after,nav a:focus-visible::after{filter:brightness(0) invert(1)}}
 /* phone menu: items glide in along the diagonal */
 @keyframes mg-nav-in{from{opacity:0;transform:translate3d(-28px,22px,0)}to{opacity:1;transform:none}}
 nav.open a{animation:mg-nav-in .5s cubic-bezier(.2,.7,.2,1) both}
 nav.open a:nth-child(2){animation-delay:.05s}nav.open a:nth-child(3){animation-delay:.1s}
 nav.open a:nth-child(4){animation-delay:.15s}nav.open a:nth-child(5){animation-delay:.2s}nav.open a:nth-child(6){animation-delay:.25s}
-@media (prefers-reduced-motion:reduce){nav a{transition:none}nav.open a{animation:none}}
+@media (prefers-reduced-motion:reduce){nav a,nav a::before,nav a::after{transition:none;animation:none!important}nav.open a{animation:none}}
