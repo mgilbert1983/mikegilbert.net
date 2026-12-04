@@ -367,14 +367,18 @@ transform:none
 }
 
 
-.pf-art{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.2vw,18px);margin-top:clamp(8px,1.2vw,18px)}
+.pf-art{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.2vw,18px);margin-top:clamp(18px,2vw,28px)}
 .pf-art img{display:block;width:100%;height:auto;border:1px solid #e6e6e6}
 .pf-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.42fr);gap:clamp(24px,4vw,64px);align-items:end;margin-top:clamp(32px,4vw,60px)}
 .wrap>main .pf-eyebrow{display:flex;flex-wrap:wrap;gap:6px 0;padding:0 0 14px;font-size:10px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#888}
 .pf-eyebrow span+span::before{content:"";display:inline-block;width:18px;height:1px;background:#0669e0;margin:0 12px 3px;vertical-align:middle}
 .pf-eyebrow span:last-child{color:#0669e0}
 .pf-statement{margin:0;font-weight:900;font-size:clamp(26px,3.3vw,48px);line-height:1.02;letter-spacing:.005em;text-transform:uppercase;color:#111}
-.pf-statement em{font-style:normal;color:#0669e0;text-shadow:-1px 1px 0 #0150b8,-2px 2px 0 #0150b8}
+.pf-statement em{font-style:normal;color:#0669e0}
+.pf-wave .w{display:inline-block;white-space:nowrap}
+.pf-wave .w span{display:inline-block;animation:pf-wave 2.6s cubic-bezier(.45,0,.55,1) infinite;animation-delay:calc(var(--i) * .07s)}
+@keyframes pf-wave{0%,55%,100%{transform:translateY(0)}20%{transform:translateY(-.14em)}38%{transform:translateY(.04em)}}
+@media (prefers-reduced-motion:reduce){.pf-wave .w span{animation:none}}
 .wrap>main p.pf-sub{padding:16px 0 0;max-width:64ch;font-size:clamp(12px,1vw,14px);line-height:1.75}
 .pf-stats{margin:0;display:grid;gap:0;border-left:1px dashed #c8c8c8;padding-left:clamp(18px,2.4vw,34px)}
 .pf-stats div{padding:16px 0;border-bottom:1px dashed #c8c8c8}
@@ -480,15 +484,10 @@ html body .pf-logos img.lg{display:block;width:auto;max-width:none;height:calc(v
                 <img src="images/banner.webp" width="2000" height="600" alt="Animation Portfolio, Mike Gilbert" decoding="async" fetchpriority="high">
             </div>
 
-            <div class="pf-art">
-                <div><img src="images/layout-1.webp" width="1920" height="1089" srcset="images/layout-1-800.webp 800w, images/layout-1.webp 1920w" sizes="(max-width: 700px) 100vw, 560px" alt="Black-and-white scene layout of a bakery aisle" data-lb tabindex="0" decoding="async"></div>
-                <div><img src="images/layout-2.webp" width="1920" height="1089" srcset="images/layout-2-800.webp 800w, images/layout-2.webp 1920w" sizes="(max-width: 700px) 100vw, 560px" alt="Black-and-white scene layout of a forest clearing" data-lb tabindex="0" decoding="async"></div>
-            </div>
-
             <div class="pf-hero">
                 <div class="pf-hero-main">
                     <p class="pf-eyebrow"><span>Mike Gilbert</span><span>Richmond, BC</span><span>Available for work</span></p>
-                    <h2 class="pf-statement">Layouts that are <em>ready for animation</em> on day one.</h2>
+                    <h2 class="pf-statement" aria-label="Layouts that are ready for animation on day one.">Layouts that are <em class="pf-wave" aria-hidden="true"><span class="w"><span style="--i:1">r</span><span style="--i:2">e</span><span style="--i:3">a</span><span style="--i:4">d</span><span style="--i:5">y</span></span> <span class="w"><span style="--i:6">f</span><span style="--i:7">o</span><span style="--i:8">r</span></span> <span class="w"><span style="--i:9">a</span><span style="--i:10">n</span><span style="--i:11">i</span><span style="--i:12">m</span><span style="--i:13">a</span><span style="--i:14">t</span><span style="--i:15">i</span><span style="--i:16">o</span><span style="--i:17">n</span></span></em> on day one.</h2>
                     <p class="pf-sub">I bring 20+ years of broadcast animation pre-production experience, with strengths in layout, scene composition, character posing and background development. Since 2004 I have delivered for studios including Atomic Cartoons, WildBrain, Bardel Entertainment, Titmouse and Global Mechanic, on productions for Netflix, Adult Swim, MTV, Crave, PBS Kids and DreamWorks Animation.</p>
                     <p class="pf-sub">Credits include layout animation on <b>Rick and Morty</b>, lead layout on <b>Birdgirl</b>, layout and background paint on <b>Ren &amp; Stimpy</b>, and layout on <b>Super Team Canada</b>.</p>
                     <div class="pf-cta">
@@ -512,6 +511,12 @@ html body .pf-logos img.lg{display:block;width:auto;max-width:none;height:calc(v
             </ul>
             <p class="pf-tools"><b>Tools</b> Toon Boom Harmony &middot; Adobe Photoshop &middot; Adobe Animate</p>
 
+            <div class="pf-art">
+                <div><img src="images/layout-1.webp" width="1920" height="1089" srcset="images/layout-1-800.webp 800w, images/layout-1.webp 1920w" sizes="(max-width: 700px) 100vw, 560px" alt="Black-and-white scene layout of a bakery aisle" data-lb tabindex="0" decoding="async"></div>
+                <div><img src="images/layout-2.webp" width="1920" height="1089" srcset="images/layout-2-800.webp 800w, images/layout-2.webp 1920w" sizes="(max-width: 700px) 100vw, 560px" alt="Black-and-white scene layout of a forest clearing" data-lb tabindex="0" decoding="async"></div>
+            </div>
+
+
             <div class="pf-strip">
                 <p class="pf-label">Studios &amp; networks</p>
                 <div class="pf-studios pf-logos"><img class="lg" src="../assets/logos/atomiccartoons.webp" width="180" height="159" style="--r:1.3" alt="Atomic Cartoons" loading="lazy" decoding="async"><img class="lg" src="../assets/logos/bardel.webp" width="129" height="148" style="--r:1.3" alt="Bardel Entertainment" loading="lazy" decoding="async"><img class="lg" src="../assets/logos/titmouse.webp" width="350" height="122" style="--r:0.91" alt="Titmouse" loading="lazy" decoding="async"><img class="lg" src="../assets/logos/global-mechanic.webp" width="650" height="74" style="--r:0.52" alt="Global Mechanic" loading="lazy" decoding="async"><img class="lg" src="../assets/logos/awesomeinc.webp" width="283" height="169" style="--r:1.2" alt="Awesome Inc" loading="lazy" decoding="async"><img class="lg" src="../assets/logos/netflix.webp" width="352" height="97" style="--r:0.81" alt="Netflix" loading="lazy" decoding="async"><img class="lg" src="../assets/logos/adult-swim.webp" width="340" height="64" style="--r:0.67" alt="Adult Swim" loading="lazy" decoding="async"><img class="lg" src="../assets/logos/mtv.webp" width="167" height="130" style="--r:1.3" alt="MTV" loading="lazy" decoding="async"><img class="lg" src="../assets/logos/paramount-plus.webp" width="203" height="130" style="--r:1.24" alt="Paramount+" loading="lazy" decoding="async"><img class="lg" src="../assets/logos/crave.webp" width="354" height="63" style="--r:0.65" alt="Crave" loading="lazy" decoding="async"><img class="lg" src="../assets/logos/dreamworks.webp" width="667" height="86" style="--r:0.56" alt="DreamWorks Animation" loading="lazy" decoding="async"><img class="lg" src="../assets/logos/pbs-kids.webp" width="266" height="155" style="--r:1.18" alt="PBS Kids" loading="lazy" decoding="async"><img class="lg" src="../assets/logos/youtube-originals.webp" width="605" height="95" style="--r:0.61" alt="YouTube Originals" loading="lazy" decoding="async"><img class="lg" src="../assets/logos/fx.webp" width="222" height="134" style="--r:1.2" alt="FX" loading="lazy" decoding="async"><img class="lg" src="../assets/logos/east-side-games.webp" width="279" height="169" style="--r:1.21" alt="East Side Games" loading="lazy" decoding="async"></div>
@@ -519,7 +524,7 @@ html body .pf-logos img.lg{display:block;width:auto;max-width:none;height:calc(v
 
             <div class="pf-strip">
                 <p class="pf-label">Productions</p>
-                <div class="pf-jump" role="navigation" aria-label="Jump to a production"><a href="#ren-and-stimpy">Ren &amp; Stimpy</a><a href="#super-team-canada">Super Team Canada</a><a href="#rick-and-morty">Rick and Morty</a><a href="#birdgirl">Birdgirl</a><a href="#carol-and-the-end-of-the-world">Carol &amp; the End of the World</a><a href="#archibalds-next-big-thing">Archibald&rsquo;s Next Big Thing</a><a href="#jam-van">Jam Van</a><a href="#plum-landing">Plum Landing</a><a href="#the-ruff-ruffman-show">The Ruff Ruffman Show</a><a href="#its-always-sunny-the-gang-goes-mobile">It&rsquo;s Always Sunny: The Gang Goes Mobile</a><a href="#trailer-park-boys-greasy-money">Trailer Park Boys: Greasy Money</a><a href="#lionheart">Lionheart</a></div>
+                <div class="pf-jump" role="navigation" aria-label="Jump to a production"><a href="#ren-and-stimpy">Ren &amp; Stimpy</a><a href="#super-team-canada">Super Team Canada</a><a href="#rick-and-morty">Rick and Morty</a><a href="#birdgirl">Birdgirl</a><a href="#carol-and-the-end-of-the-world">Carol &amp; the End of the World</a><a href="#archibalds-next-big-thing">Archibald&rsquo;s Next Big Thing</a><a href="#jam-van">Jam Van</a><a href="#plum-landing">Plum Landing</a><a href="#the-ruff-ruffman-show">The Ruff Ruffman Show</a><a href="#its-always-sunny-the-gang-goes-mobile">It&rsquo;s Always Sunny: The Gang Goes Mobile</a><a href="#trailer-park-boys-greasy-money">Trailer Park Boys: Greasy Money</a></div>
             </div>
 
             <section class="pf-proj pf-feat" id="ren-and-stimpy" aria-labelledby="h-ren-and-stimpy">
@@ -701,30 +706,13 @@ html body .pf-logos img.lg{display:block;width:auto;max-width:none;height:calc(v
                     </div>
                 </header>
                 <p class="pf-text">Sketched and built symbolized vector character outfits for a summer content update.</p>
-                <div class="pg-row"><div style="--a:0.6111"><img src="../projects/trailer-park-boys-greasy-money/images/image-001.webp" width="1400" height="2291" srcset="../projects/trailer-park-boys-greasy-money/images/image-001-800.webp 800w, ../projects/trailer-park-boys-greasy-money/images/image-001.webp 1400w" sizes="(max-width: 700px) 100vw, 700px" alt="Trailer Park Boys: Greasy Money artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:0.6111"><img src="../projects/trailer-park-boys-greasy-money/images/image-002.webp" width="1400" height="2291" srcset="../projects/trailer-park-boys-greasy-money/images/image-002-800.webp 800w, ../projects/trailer-park-boys-greasy-money/images/image-002.webp 1400w" sizes="(max-width: 700px) 100vw, 700px" alt="Trailer Park Boys: Greasy Money artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div></div>
-                <div class="pg-row"><div style="--a:0.6111"><img src="../projects/trailer-park-boys-greasy-money/images/image-003.webp" width="1400" height="2291" srcset="../projects/trailer-park-boys-greasy-money/images/image-003-800.webp 800w, ../projects/trailer-park-boys-greasy-money/images/image-003.webp 1400w" sizes="(max-width: 700px) 100vw, 700px" alt="Trailer Park Boys: Greasy Money artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:0.6111"><img src="../projects/trailer-park-boys-greasy-money/images/image-004.webp" width="1400" height="2291" srcset="../projects/trailer-park-boys-greasy-money/images/image-004-800.webp 800w, ../projects/trailer-park-boys-greasy-money/images/image-004.webp 1400w" sizes="(max-width: 700px) 100vw, 700px" alt="Trailer Park Boys: Greasy Money artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div></div>
+                <div class="pg-row"><div style="--a:0.6111"><img src="../projects/trailer-park-boys-greasy-money/images/image-001.webp" width="1400" height="2291" srcset="../projects/trailer-park-boys-greasy-money/images/image-001-800.webp 800w, ../projects/trailer-park-boys-greasy-money/images/image-001.webp 1400w" sizes="(max-width: 700px) 100vw, 700px" alt="Trailer Park Boys: Greasy Money artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:0.6111"><img src="../projects/trailer-park-boys-greasy-money/images/image-002.webp" width="1400" height="2291" srcset="../projects/trailer-park-boys-greasy-money/images/image-002-800.webp 800w, ../projects/trailer-park-boys-greasy-money/images/image-002.webp 1400w" sizes="(max-width: 700px) 100vw, 700px" alt="Trailer Park Boys: Greasy Money artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:0.6111"><img src="../projects/trailer-park-boys-greasy-money/images/image-003.webp" width="1400" height="2291" srcset="../projects/trailer-park-boys-greasy-money/images/image-003-800.webp 800w, ../projects/trailer-park-boys-greasy-money/images/image-003.webp 1400w" sizes="(max-width: 700px) 100vw, 700px" alt="Trailer Park Boys: Greasy Money artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:0.6111"><img src="../projects/trailer-park-boys-greasy-money/images/image-004.webp" width="1400" height="2291" srcset="../projects/trailer-park-boys-greasy-money/images/image-004-800.webp 800w, ../projects/trailer-park-boys-greasy-money/images/image-004.webp 1400w" sizes="(max-width: 700px) 100vw, 700px" alt="Trailer Park Boys: Greasy Money artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:0.6111"><img src="../projects/trailer-park-boys-greasy-money/images/image-005.webp" width="1400" height="2291" srcset="../projects/trailer-park-boys-greasy-money/images/image-005-800.webp 800w, ../projects/trailer-park-boys-greasy-money/images/image-005.webp 1400w" sizes="(max-width: 700px) 100vw, 700px" alt="Trailer Park Boys: Greasy Money artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:0.5790"><img src="../projects/trailer-park-boys-greasy-money/images/image-006.webp" width="1400" height="2418" srcset="../projects/trailer-park-boys-greasy-money/images/image-006-800.webp 800w, ../projects/trailer-park-boys-greasy-money/images/image-006.webp 1400w" sizes="(max-width: 700px) 100vw, 700px" alt="Trailer Park Boys: Greasy Money artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:0.6111"><img src="../projects/trailer-park-boys-greasy-money/images/image-007.webp" width="1400" height="2291" srcset="../projects/trailer-park-boys-greasy-money/images/image-007-800.webp 800w, ../projects/trailer-park-boys-greasy-money/images/image-007.webp 1400w" sizes="(max-width: 700px) 100vw, 700px" alt="Trailer Park Boys: Greasy Money artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:0.6111"><img src="../projects/trailer-park-boys-greasy-money/images/image-008.webp" width="1400" height="2291" srcset="../projects/trailer-park-boys-greasy-money/images/image-008-800.webp 800w, ../projects/trailer-park-boys-greasy-money/images/image-008.webp 1400w" sizes="(max-width: 700px) 100vw, 700px" alt="Trailer Park Boys: Greasy Money artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div></div>
                 <div class="pf-foot">
                     <a class="pf-more" href="../projects/trailer-park-boys-greasy-money/index.html">Full case study<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
                     <div class="pf-lg pf-logos"><img class="lg" src="../assets/logos/east-side-games.webp" width="279" height="169" style="--r:1.21" alt="East Side Games" loading="lazy" decoding="async"></div>
                 </div>
             </section>
 
-            <section class="pf-proj" id="lionheart" aria-labelledby="h-lionheart">
-                <header class="pf-head">
-                    <span class="pf-num">12</span>
-                    <div class="pf-ttl">
-                        <h3 id="h-lionheart">Lionheart</h3>
-                        <p class="pf-meta"><span>Creator</span><span>Original series in development</span><span>2007&ndash;present</span></p>
-                    </div>
-                </header>
-                <p class="pf-text">An original animated series optioned by Atomic Cartoons (2011&ndash;2013, with YTV), pitched to Disney Animation and Nickelodeon, semi-finalist at Ottawa&rsquo;s &ldquo;Pitch This!&rdquo; and Nickelodeon&rsquo;s Intergalactic Shorts, and a winner at the 2020 Netflix Canada Pitch Day. Two scripts are finalized with co-writer Klara Woldenga.</p>
-                <div class="pg-row"><div style="--a:0.7728"><img src="../projects/lionheart/images/image-001.webp" width="1000" height="1294" alt="Lionheart artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:0.7728"><img src="../projects/lionheart/images/image-002.webp" width="1000" height="1294" alt="Lionheart artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div></div>
-                <div class="pg-row"><div style="--a:0.7728"><img src="../projects/lionheart/images/image-003.webp" width="1000" height="1294" alt="Lionheart artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:0.7728"><img src="../projects/lionheart/images/image-004.webp" width="1000" height="1294" alt="Lionheart artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div></div>
-                <div class="pf-foot">
-                    <a class="pf-more" href="../projects/lionheart/index.html">Full case study<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-                    
-                </div>
-            </section>
 
             <section class="pf-contact" id="contact" aria-labelledby="contact-h">
                 <p class="pf-label">Get in touch</p>
