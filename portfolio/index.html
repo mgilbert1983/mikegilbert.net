@@ -367,6 +367,32 @@ transform:none
 }
 
 
+.pf-art{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.2vw,18px);margin-top:clamp(8px,1.2vw,18px)}
+.pf-art img{display:block;width:100%;height:auto;border:1px solid #e6e6e6}
+.pf-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.42fr);gap:clamp(24px,4vw,64px);align-items:end;margin-top:clamp(32px,4vw,60px)}
+.wrap>main .pf-eyebrow{display:flex;flex-wrap:wrap;gap:6px 0;padding:0 0 14px;font-size:10px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#888}
+.pf-eyebrow span+span::before{content:"";display:inline-block;width:18px;height:1px;background:#0669e0;margin:0 12px 3px;vertical-align:middle}
+.pf-eyebrow span:last-child{color:#0669e0}
+.pf-statement{margin:0;font-weight:900;font-size:clamp(26px,3.3vw,48px);line-height:1.02;letter-spacing:.005em;text-transform:uppercase;color:#111}
+.pf-statement em{font-style:normal;color:#0669e0;text-shadow:-1px 1px 0 #0150b8,-2px 2px 0 #0150b8}
+.wrap>main p.pf-sub{padding:16px 0 0;max-width:64ch;font-size:clamp(12px,1vw,14px);line-height:1.75}
+.pf-stats{margin:0;display:grid;gap:0;border-left:1px dashed #c8c8c8;padding-left:clamp(18px,2.4vw,34px)}
+.pf-stats div{padding:16px 0;border-bottom:1px dashed #c8c8c8}
+.pf-stats div:last-child{border-bottom:0}
+.pf-stats dt{font-weight:900;font-size:clamp(34px,4vw,60px);line-height:1;color:#0669e0;letter-spacing:.01em}
+.pf-stats dd{margin:6px 0 0;font-size:12px;letter-spacing:.06em;line-height:1.5;color:#444}
+.pf-skills{list-style:none;margin:clamp(32px,4vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.2vw,18px)}
+.pf-skills li{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:clamp(16px,1.8vw,24px);background:#0669e0;color:#fff;min-height:170px;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.pf-skills li::before{content:"";position:absolute;inset:0;background:linear-gradient(45deg,rgba(1,72,160,.6) 0 30%,transparent 30%);pointer-events:none;transition:transform .5s cubic-bezier(.2,.7,.2,1);transform:translate(-12%,12%)}
+.pf-skills li>*{position:relative}
+.pf-skills .pf-k{font-weight:900;font-size:12px;letter-spacing:.2em;opacity:.7}
+.pf-skills b{color:#fff!important;font-weight:900;font-size:clamp(13px,1.15vw,17px);letter-spacing:.06em;text-transform:uppercase;line-height:1.2}
+.pf-skills li>span:last-child{font-size:11.5px;line-height:1.55;letter-spacing:.05em;opacity:.92}
+@media (hover:hover){.pf-skills li:hover{transform:translateY(-4px)}.pf-skills li:hover::before{transform:none}}
+.wrap>main p.pf-tools{padding:14px 0 0;font-size:11px;letter-spacing:.1em;color:#555}
+.pf-tools b{font-weight:500;color:#0669e0;text-transform:uppercase;letter-spacing:.2em;font-size:10px;margin-right:10px}
+@media (max-width:560px){.pf-art{grid-template-columns:1fr}.pf-stats{border-left:0;padding-left:0;border-top:1px dashed #c8c8c8}.pf-skills{grid-template-columns:1fr}.pf-skills li{min-height:0}}
+
 .pf-lead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,48px);align-items:start;margin:clamp(24px,3vw,40px) 0 0}
 .pf-lead h2{font-weight:900;color:#0669e0;font-size:clamp(20px,2.2vw,30px);letter-spacing:.04em;line-height:1.15;margin:0 0 14px;text-transform:uppercase}
 .wrap>main .pf-lead p{padding:0 0 14px}
@@ -387,7 +413,7 @@ html body .pf-logos img.lg{display:block;width:auto;max-width:none;height:calc(v
 .pf-jump a{font-size:11px;letter-spacing:.08em;text-decoration:none;color:#222;padding:7px 11px;border:1px solid #d9d9d9;transition:border-color .2s,color .2s,background .2s}
 @media (hover:hover){.pf-jump a:hover{border-color:#0669e0;color:#0669e0}}
 .pf-proj{margin-top:clamp(40px,5vw,72px);padding-top:clamp(22px,2.4vw,32px);border-top:1px dashed #c8c8c8;scroll-margin-top:20px}
-.pf-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(12px,1.6vw,22px);align-items:center}
+.pf-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(12px,1.6vw,22px);align-items:center}
 .pf-num{font-weight:900;font-size:clamp(28px,3.4vw,50px);line-height:1;color:#0669e0;letter-spacing:.02em}
 .pf-ttl h3{margin:0;font-weight:900;font-size:clamp(17px,1.9vw,26px);letter-spacing:.05em;text-transform:uppercase;line-height:1.15}
 .wrap>main .pf-meta{padding:6px 0 0;display:flex;flex-wrap:wrap;gap:4px 0;font-size:11px;letter-spacing:.1em;color:#666}
@@ -396,12 +422,14 @@ html body .pf-logos img.lg{display:block;width:auto;max-width:none;height:calc(v
 .pf-lg{--lh:clamp(20px,2vw,30px);justify-content:flex-end;gap:clamp(12px,1.4vw,20px);flex-wrap:nowrap}
 .wrap>main p.pf-text{padding:14px 0 16px;max-width:78ch}
 .pf-proj .pg-row{margin-top:10px}
-.pf-more{display:inline-flex;align-items:center;gap:10px;margin-top:16px;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#0669e0;text-decoration:none}
+.pf-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:18px}
+.pf-more{display:inline-flex;align-items:center;gap:10px;flex:none;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#0669e0;text-decoration:none}
 .pf-more svg{width:8px;height:14px;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
 @media (hover:hover){.pf-more:hover{color:#0148a0}.pf-more:hover svg{transform:translateX(4px) scale(1.1)}}
 .pf-contact{margin-top:clamp(48px,6vw,84px);padding-top:clamp(22px,2.4vw,32px);border-top:1px dashed #c8c8c8;scroll-margin-top:20px}
 .pf-contact .cx{padding:0;margin:18px 0 0}
-@media (max-width:900px){.pf-lead{grid-template-columns:1fr}.pf-head{grid-template-columns:auto minmax(0,1fr)}.pf-lg{grid-column:1/-1;justify-content:flex-start}}
+@media (max-width:900px){.pf-hero{grid-template-columns:1fr}.pf-skills{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.pf-foot{flex-direction:column-reverse;align-items:flex-end}}
 @media (max-width:560px){.pf-meta span{display:block;width:100%}.pf-meta span+span::before{display:none}.pf-head{align-items:start}.pf-proj .pg-row{flex-wrap:wrap}.pf-proj .pg-row>*{flex:1 1 100%}}
 </style>
 </head>
@@ -452,25 +480,37 @@ html body .pf-logos img.lg{display:block;width:auto;max-width:none;height:calc(v
                 <img src="images/banner.webp" width="2000" height="600" alt="Animation Portfolio, Mike Gilbert" decoding="async" fetchpriority="high">
             </div>
 
-            <div class="pf-lead">
-                <div>
-                    <h2>2D Layout &amp; Background Artist</h2>
-                    <p>I bring 20+ years of broadcast animation pre-production experience, with strengths in layout, scene composition, character posing and background development. Since 2004 I have delivered for studios including Atomic Cartoons, WildBrain, Bardel Entertainment, Titmouse and Global Mechanic, on productions for Netflix, Adult Swim, MTV, Crave, PBS Kids and DreamWorks Animation.</p>
-                    <p>Credits include layout animation on <b>Rick and Morty</b>, lead layout on <b>Birdgirl</b>, layout and background paint on <b>Ren &amp; Stimpy</b>, and layout on <b>Super Team Canada</b>.</p>
+            <div class="pf-art">
+                <div><img src="images/layout-1.webp" width="1920" height="1089" srcset="images/layout-1-800.webp 800w, images/layout-1.webp 1920w" sizes="(max-width: 700px) 100vw, 560px" alt="Black-and-white scene layout of a bakery aisle" data-lb tabindex="0" decoding="async"></div>
+                <div><img src="images/layout-2.webp" width="1920" height="1089" srcset="images/layout-2-800.webp 800w, images/layout-2.webp 1920w" sizes="(max-width: 700px) 100vw, 560px" alt="Black-and-white scene layout of a forest clearing" data-lb tabindex="0" decoding="async"></div>
+            </div>
+
+            <div class="pf-hero">
+                <div class="pf-hero-main">
+                    <p class="pf-eyebrow"><span>Mike Gilbert</span><span>Richmond, BC</span><span>Available for work</span></p>
+                    <h2 class="pf-statement">Layouts that are <em>ready for animation</em> on day one.</h2>
+                    <p class="pf-sub">I bring 20+ years of broadcast animation pre-production experience, with strengths in layout, scene composition, character posing and background development. Since 2004 I have delivered for studios including Atomic Cartoons, WildBrain, Bardel Entertainment, Titmouse and Global Mechanic, on productions for Netflix, Adult Swim, MTV, Crave, PBS Kids and DreamWorks Animation.</p>
+                    <p class="pf-sub">Credits include layout animation on <b>Rick and Morty</b>, lead layout on <b>Birdgirl</b>, layout and background paint on <b>Ren &amp; Stimpy</b>, and layout on <b>Super Team Canada</b>.</p>
                     <div class="pf-cta">
                         <a class="pf-btn" href="#contact">Contact me</a>
                         <a class="pf-btn ghost" href="https://www.linkedin.com/in/mikegilbert1983/" target="_blank" rel="noopener">LinkedIn</a>
                         <a class="pf-btn ghost" href="mailto:mgilbert1983@gmail.com">Email</a>
                     </div>
                 </div>
-                <ul class="pf-facts">
-                    <li><b>Experience</b><span>20+ years &middot; since 2004</span></li>
-                    <li><b>Focus</b><span>Layout &middot; layout animation &middot; BG paint</span></li>
-                    <li><b>Also</b><span>Character, prop &amp; visual development</span></li>
-                    <li><b>Tools</b><span>Toon Boom Harmony &middot; Photoshop &middot; Animate</span></li>
-                    <li><b>Based in</b><span>Richmond, BC &middot; remote or hybrid</span></li>
-                </ul>
+                <dl class="pf-stats">
+                    <div><dt>20+</dt><dd>years in broadcast animation, since 2004</dd></div>
+                    <div><dt>20+</dt><dd>productions, from <b>Rick and Morty</b> to <b>Ren &amp; Stimpy</b></dd></div>
+                    <div><dt>Lead</dt><dd>layout artist, <b>Birdgirl</b> season 2</dd></div>
+                </dl>
             </div>
+
+            <ul class="pf-skills">
+                <li><span class="pf-k">01</span><b>2D Layout &amp; Scene Design</b><span>Staging, perspective, camera and continuity, built for the animation pipeline.</span></li>
+                <li><span class="pf-k">02</span><b>Background Design</b><span>Line and colour backgrounds that match the show&rsquo;s palette and style.</span></li>
+                <li><span class="pf-k">03</span><b>Character &amp; Prop Design</b><span>Posing, outfits, props and animated layout elements.</span></li>
+                <li><span class="pf-k">04</span><b>Art Direction &amp; Supervision</b><span>Lead layout, team support and visual consistency across episodes.</span></li>
+            </ul>
+            <p class="pf-tools"><b>Tools</b> Toon Boom Harmony &middot; Adobe Photoshop &middot; Adobe Animate</p>
 
             <div class="pf-strip">
                 <p class="pf-label">Studios &amp; networks</p>
@@ -489,13 +529,15 @@ html body .pf-logos img.lg{display:block;width:auto;max-width:none;height:calc(v
                         <h3 id="h-ren-and-stimpy">Ren &amp; Stimpy</h3>
                         <p class="pf-meta"><span>Layout Artist &middot; Background Painter</span><span>MTV / Paramount+</span><span>2023</span></p>
                     </div>
-                    <div class="pf-lg pf-logos"><img class="lg" src="../assets/logos/mtv.webp" width="167" height="130" style="--r:1.3" alt="MTV" loading="lazy" decoding="async"><img class="lg" src="../assets/logos/paramount-plus.webp" width="203" height="130" style="--r:1.24" alt="Paramount+" loading="lazy" decoding="async"></div>
                 </header>
                 <p class="pf-text">Worked on the layout team for MTV&rsquo;s reboot of <b>Ren &amp; Stimpy</b>, translating storyboards into production-ready scene layouts (staging, perspective, camera and continuity) before moving to the paint department under Mark Whiting to colour and finish backgrounds.</p>
                 <div class="pg-row"><div style="--a:1.6000"><img src="../projects/ren-and-stimpy/images/image-001.jpg" width="1600" height="1000" alt="Ren & Stimpy artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:1.6000"><img src="../projects/ren-and-stimpy/images/image-002.jpg" width="1200" height="750" alt="Ren & Stimpy artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:1.6000"><img src="../projects/ren-and-stimpy/images/image-003.jpg" width="1200" height="750" alt="Ren & Stimpy artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div></div>
                 <div class="pg-row"><div style="--a:1.6000"><img src="../projects/ren-and-stimpy/images/image-004.jpg" width="1200" height="750" alt="Ren & Stimpy artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:1.6000"><img src="../projects/ren-and-stimpy/images/image-005.jpg" width="1200" height="750" alt="Ren & Stimpy artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:1.6000"><img src="../projects/ren-and-stimpy/images/image-006.jpg" width="1200" height="750" alt="Ren & Stimpy artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div></div>
                 <div class="pg-row"><div style="--a:1.6000"><img src="../projects/ren-and-stimpy/images/image-007.jpg" width="1200" height="750" alt="Ren & Stimpy artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:1.6000"><img src="../projects/ren-and-stimpy/images/image-008.jpg" width="1200" height="750" alt="Ren & Stimpy artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div></div>
-                <a class="pf-more" href="../projects/ren-and-stimpy/index.html">Full case study<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                <div class="pf-foot">
+                    <a class="pf-more" href="../projects/ren-and-stimpy/index.html">Full case study<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                    <div class="pf-lg pf-logos"><img class="lg" src="../assets/logos/mtv.webp" width="167" height="130" style="--r:1.3" alt="MTV" loading="lazy" decoding="async"><img class="lg" src="../assets/logos/paramount-plus.webp" width="203" height="130" style="--r:1.24" alt="Paramount+" loading="lazy" decoding="async"></div>
+                </div>
             </section>
             <section class="pf-proj pf-feat" id="super-team-canada" aria-labelledby="h-super-team-canada">
                 <header class="pf-head">
@@ -504,14 +546,16 @@ html body .pf-logos img.lg{display:block;width:auto;max-width:none;height:calc(v
                         <h3 id="h-super-team-canada">Super Team Canada</h3>
                         <p class="pf-meta"><span>Layout Artist</span><span>Atomic Cartoons / Crave</span><span>2026</span></p>
                     </div>
-                    <div class="pf-lg pf-logos"><img class="lg" src="../assets/logos/atomiccartoons.webp" width="180" height="159" style="--r:1.3" alt="Atomic Cartoons" loading="lazy" decoding="async"><img class="lg" src="../assets/logos/crave.webp" width="354" height="63" style="--r:0.65" alt="Crave" loading="lazy" decoding="async"></div>
                 </header>
                 <p class="pf-text">Prepared production layouts for <b>Super Team Canada</b> at Atomic Cartoons: staging and character placement within the show&rsquo;s established visual style.</p>
                 <div class="pg-row"><div style="--a:1.7798"><img src="../projects/super-team-canada/images/image-001.webp" width="1536" height="863" srcset="../projects/super-team-canada/images/image-001-800.webp 800w, ../projects/super-team-canada/images/image-001.webp 1536w" sizes="(max-width: 700px) 100vw, 700px" alt="Super Team Canada artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:1.6221"><img src="../projects/super-team-canada/images/image-002.webp" width="2000" height="1233" srcset="../projects/super-team-canada/images/image-002-800.webp 800w, ../projects/super-team-canada/images/image-002.webp 2000w" sizes="(max-width: 700px) 100vw, 700px" alt="Super Team Canada artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div></div>
                 <div class="pg-row"><div style="--a:1.7794"><img src="../projects/super-team-canada/images/image-003.webp" width="2000" height="1124" srcset="../projects/super-team-canada/images/image-003-800.webp 800w, ../projects/super-team-canada/images/image-003.webp 2000w" sizes="(max-width: 700px) 100vw, 700px" alt="Super Team Canada artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:1.8639"><img src="../projects/super-team-canada/images/image-004.webp" width="2000" height="1073" srcset="../projects/super-team-canada/images/image-004-800.webp 800w, ../projects/super-team-canada/images/image-004.webp 2000w" sizes="(max-width: 700px) 100vw, 700px" alt="Super Team Canada artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div></div>
                 <div class="pg-row"><div style="--a:1.7794"><img src="../projects/super-team-canada/images/image-005.webp" width="2000" height="1124" alt="Super Team Canada artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:1.1787"><img src="../projects/super-team-canada/images/image-006.webp" width="1794" height="1522" srcset="../projects/super-team-canada/images/image-006-800.webp 800w, ../projects/super-team-canada/images/image-006.webp 1794w" sizes="(max-width: 700px) 100vw, 700px" alt="Super Team Canada artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div></div>
                 <div class="pg-row"><div style="--a:1.7794"><img src="../projects/super-team-canada/images/image-007.webp" width="2000" height="1124" alt="Super Team Canada artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:1.8639"><img src="../projects/super-team-canada/images/image-008.webp" width="2000" height="1073" alt="Super Team Canada artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div></div>
-                <a class="pf-more" href="../projects/super-team-canada/index.html">Full case study<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                <div class="pf-foot">
+                    <a class="pf-more" href="../projects/super-team-canada/index.html">Full case study<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                    <div class="pf-lg pf-logos"><img class="lg" src="../assets/logos/atomiccartoons.webp" width="180" height="159" style="--r:1.3" alt="Atomic Cartoons" loading="lazy" decoding="async"><img class="lg" src="../assets/logos/crave.webp" width="354" height="63" style="--r:0.65" alt="Crave" loading="lazy" decoding="async"></div>
+                </div>
             </section>
             <section class="pf-proj pf-feat" id="rick-and-morty" aria-labelledby="h-rick-and-morty">
                 <header class="pf-head">
@@ -520,14 +564,16 @@ html body .pf-logos img.lg{display:block;width:auto;max-width:none;height:calc(v
                         <h3 id="h-rick-and-morty">Rick and Morty</h3>
                         <p class="pf-meta"><span>Layout Animation Artist</span><span>Bardel Entertainment / Adult Swim</span><span>Season 5 &middot; 2020&ndash;2021</span></p>
                     </div>
-                    <div class="pf-lg pf-logos"><img class="lg" src="../assets/logos/adult-swim.webp" width="340" height="64" style="--r:0.67" alt="Adult Swim" loading="lazy" decoding="async"><img class="lg" src="../assets/logos/bardel.webp" width="129" height="148" style="--r:1.3" alt="Bardel Entertainment" loading="lazy" decoding="async"></div>
                 </header>
                 <p class="pf-text">Built animated cycles for layout elements on <b>Rick and Morty</b> (doors, windows and other moving set pieces, with start, end and in-between frames) and prepared approved layouts for Toon Boom Harmony.</p>
                 <div class="pg-row"><div style="--a:1.7944"><img src="../projects/rick-and-morty/images/image-001.webp" width="960" height="535" alt="Rick and Morty artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:1.7944"><img src="../projects/rick-and-morty/images/image-002.webp" width="960" height="535" alt="Rick and Morty artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div></div>
                 <div class="pg-row"><div style="--a:1.7944"><img src="../projects/rick-and-morty/images/image-003.webp" width="960" height="535" alt="Rick and Morty artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:1.7944"><img src="../projects/rick-and-morty/images/image-004.webp" width="960" height="535" alt="Rick and Morty artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div></div>
                 <div class="pg-row"><div style="--a:1.7944"><img src="../projects/rick-and-morty/images/image-005.webp" width="960" height="535" alt="Rick and Morty artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:1.7944"><img src="../projects/rick-and-morty/images/image-006.webp" width="960" height="535" alt="Rick and Morty artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div></div>
                 <div class="pg-row"><div style="--a:1.7944"><img src="../projects/rick-and-morty/images/image-007.webp" width="1920" height="1070" srcset="../projects/rick-and-morty/images/image-007-800.webp 800w, ../projects/rick-and-morty/images/image-007.webp 1920w" sizes="(max-width: 700px) 100vw, 700px" alt="Rick and Morty artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:2.8694"><img src="../projects/rick-and-morty/images/image-008.webp" width="2000" height="697" srcset="../projects/rick-and-morty/images/image-008-800.webp 800w, ../projects/rick-and-morty/images/image-008.webp 2000w" sizes="(max-width: 700px) 100vw, 700px" alt="Rick and Morty artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div></div>
-                <a class="pf-more" href="../projects/rick-and-morty/index.html">Full case study<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                <div class="pf-foot">
+                    <a class="pf-more" href="../projects/rick-and-morty/index.html">Full case study<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                    <div class="pf-lg pf-logos"><img class="lg" src="../assets/logos/adult-swim.webp" width="340" height="64" style="--r:0.67" alt="Adult Swim" loading="lazy" decoding="async"><img class="lg" src="../assets/logos/bardel.webp" width="129" height="148" style="--r:1.3" alt="Bardel Entertainment" loading="lazy" decoding="async"></div>
+                </div>
             </section>
             <section class="pf-proj pf-feat" id="birdgirl" aria-labelledby="h-birdgirl">
                 <header class="pf-head">
@@ -536,14 +582,16 @@ html body .pf-logos img.lg{display:block;width:auto;max-width:none;height:calc(v
                         <h3 id="h-birdgirl">Birdgirl</h3>
                         <p class="pf-meta"><span>Lead Layout Artist</span><span>Global Mechanic / Adult Swim</span><span>Season 2 &middot; 2021&ndash;2022</span></p>
                     </div>
-                    <div class="pf-lg pf-logos"><img class="lg" src="../assets/logos/adult-swim.webp" width="340" height="64" style="--r:0.67" alt="Adult Swim" loading="lazy" decoding="async"><img class="lg" src="../assets/logos/global-mechanic.webp" width="650" height="74" style="--r:0.52" alt="Global Mechanic" loading="lazy" decoding="async"></div>
                 </header>
                 <p class="pf-text">Led layout on season 2 of <b>Birdgirl</b>, overseeing layout production and visual consistency, and designed every layout for the finale&rsquo;s grid-based pixel sequence.</p>
                 <div class="pg-row"><div style="--a:1.0152"><img src="../projects/birdgirl/images/image-001.webp" width="1400" height="1379" srcset="../projects/birdgirl/images/image-001-800.webp 800w, ../projects/birdgirl/images/image-001.webp 1400w" sizes="(max-width: 700px) 100vw, 700px" alt="Birdgirl artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:2.7944"><img src="../projects/birdgirl/images/image-002.webp" width="1400" height="501" srcset="../projects/birdgirl/images/image-002-800.webp 800w, ../projects/birdgirl/images/image-002.webp 1400w" sizes="(max-width: 700px) 100vw, 700px" alt="Birdgirl artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div></div>
                 <div class="pg-row"><div style="--a:1.3109"><img src="../projects/birdgirl/images/image-003.webp" width="1400" height="1068" srcset="../projects/birdgirl/images/image-003-800.webp 800w, ../projects/birdgirl/images/image-003.webp 1400w" sizes="(max-width: 700px) 100vw, 700px" alt="Birdgirl artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:1.7880"><img src="../projects/birdgirl/images/image-004.webp" width="1400" height="783" srcset="../projects/birdgirl/images/image-004-800.webp 800w, ../projects/birdgirl/images/image-004.webp 1400w" sizes="(max-width: 700px) 100vw, 700px" alt="Birdgirl artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:1.7857"><img src="../projects/birdgirl/images/image-005.webp" width="1400" height="784" srcset="../projects/birdgirl/images/image-005-800.webp 800w, ../projects/birdgirl/images/image-005.webp 1400w" sizes="(max-width: 700px) 100vw, 700px" alt="Birdgirl artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div></div>
                 <div class="pg-row"><div style="--a:3.5897"><img src="../projects/birdgirl/images/image-006.webp" width="1400" height="390" srcset="../projects/birdgirl/images/image-006-800.webp 800w, ../projects/birdgirl/images/image-006.webp 1400w" sizes="(max-width: 700px) 100vw, 700px" alt="Birdgirl artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div></div>
                 <div class="pg-row"><div style="--a:3.5424"><img src="../projects/birdgirl/images/image-007.webp" width="1920" height="542" srcset="../projects/birdgirl/images/image-007-800.webp 800w, ../projects/birdgirl/images/image-007.webp 1920w" sizes="(max-width: 700px) 100vw, 700px" alt="Birdgirl artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:1.7199"><img src="../projects/birdgirl/images/image-008.webp" width="1400" height="814" srcset="../projects/birdgirl/images/image-008-800.webp 800w, ../projects/birdgirl/images/image-008.webp 1400w" sizes="(max-width: 700px) 100vw, 700px" alt="Birdgirl artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div></div>
-                <a class="pf-more" href="../projects/birdgirl/index.html">Full case study<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                <div class="pf-foot">
+                    <a class="pf-more" href="../projects/birdgirl/index.html">Full case study<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                    <div class="pf-lg pf-logos"><img class="lg" src="../assets/logos/adult-swim.webp" width="340" height="64" style="--r:0.67" alt="Adult Swim" loading="lazy" decoding="async"><img class="lg" src="../assets/logos/global-mechanic.webp" width="650" height="74" style="--r:0.52" alt="Global Mechanic" loading="lazy" decoding="async"></div>
+                </div>
             </section>
             <section class="pf-proj" id="carol-and-the-end-of-the-world" aria-labelledby="h-carol-and-the-end-of-the-world">
                 <header class="pf-head">
@@ -552,13 +600,15 @@ html body .pf-logos img.lg{display:block;width:auto;max-width:none;height:calc(v
                         <h3 id="h-carol-and-the-end-of-the-world">Carol &amp; the End of the World</h3>
                         <p class="pf-meta"><span>Layout Animation</span><span>Bardel Entertainment / Netflix</span><span>2021</span></p>
                     </div>
-                    <div class="pf-lg pf-logos"><img class="lg" src="../assets/logos/netflix.webp" width="352" height="97" style="--r:0.81" alt="Netflix" loading="lazy" decoding="async"><img class="lg" src="../assets/logos/bardel.webp" width="129" height="148" style="--r:1.3" alt="Bardel Entertainment" loading="lazy" decoding="async"></div>
                 </header>
                 <p class="pf-text">Prepared layouts and handled layout animation on early episodes of <b>Carol &amp; the End of the World</b>, setting up any layout element with movement: doors, windows and extra setups with start, stop and in-between designs.</p>
                 <div class="pg-row"><div style="--a:1.7778"><img src="../projects/carol-and-the-end-of-the-world/images/image-001.webp" width="960" height="540" alt="Carol & the End of the World artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:1.7778"><img src="../projects/carol-and-the-end-of-the-world/images/image-002.webp" width="960" height="540" alt="Carol & the End of the World artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div></div>
                 <div class="pg-row"><div style="--a:1.7778"><img src="../projects/carol-and-the-end-of-the-world/images/image-003.webp" width="960" height="540" alt="Carol & the End of the World artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:1.7778"><img src="../projects/carol-and-the-end-of-the-world/images/image-004.webp" width="960" height="540" alt="Carol & the End of the World artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div></div>
                 <div class="pg-row"><div style="--a:1.7778"><img src="../projects/carol-and-the-end-of-the-world/images/image-005.webp" width="960" height="540" alt="Carol & the End of the World artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:1.7778"><img src="../projects/carol-and-the-end-of-the-world/images/image-006.webp" width="960" height="540" alt="Carol & the End of the World artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div></div>
-                <a class="pf-more" href="../projects/carol-and-the-end-of-the-world/index.html">Full case study<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                <div class="pf-foot">
+                    <a class="pf-more" href="../projects/carol-and-the-end-of-the-world/index.html">Full case study<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                    <div class="pf-lg pf-logos"><img class="lg" src="../assets/logos/netflix.webp" width="352" height="97" style="--r:0.81" alt="Netflix" loading="lazy" decoding="async"><img class="lg" src="../assets/logos/bardel.webp" width="129" height="148" style="--r:1.3" alt="Bardel Entertainment" loading="lazy" decoding="async"></div>
+                </div>
             </section>
             <section class="pf-proj" id="archibalds-next-big-thing" aria-labelledby="h-archibalds-next-big-thing">
                 <header class="pf-head">
@@ -567,11 +617,13 @@ html body .pf-logos img.lg{display:block;width:auto;max-width:none;height:calc(v
                         <h3 id="h-archibalds-next-big-thing">Archibald&rsquo;s Next Big Thing</h3>
                         <p class="pf-meta"><span>Layout Artist</span><span>Titmouse / DreamWorks Animation</span><span>2018</span></p>
                     </div>
-                    <div class="pf-lg pf-logos"><img class="lg" src="../assets/logos/dreamworks.webp" width="667" height="86" style="--r:0.56" alt="DreamWorks Animation" loading="lazy" decoding="async"><img class="lg" src="../assets/logos/titmouse.webp" width="350" height="122" style="--r:0.91" alt="Titmouse" loading="lazy" decoding="async"></div>
                 </header>
                 <p class="pf-text">Designed scene layouts for several episodes of <b>Archibald&rsquo;s Next Big Thing</b> at Titmouse, establishing composition, staging and background elements.</p>
                 <div class="pg-row"><div style="--a:1.5873"><img src="../projects/archibalds-next-big-thing/images/image-001.webp" width="1400" height="882" srcset="../projects/archibalds-next-big-thing/images/image-001-800.webp 800w, ../projects/archibalds-next-big-thing/images/image-001.webp 1400w" sizes="(max-width: 700px) 100vw, 700px" alt="Archibald’s Next Big Thing artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:1.5873"><img src="../projects/archibalds-next-big-thing/images/image-002.webp" width="1400" height="882" srcset="../projects/archibalds-next-big-thing/images/image-002-800.webp 800w, ../projects/archibalds-next-big-thing/images/image-002.webp 1400w" sizes="(max-width: 700px) 100vw, 700px" alt="Archibald’s Next Big Thing artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:2.7746"><img src="../projects/archibalds-next-big-thing/images/image-003.webp" width="1920" height="692" srcset="../projects/archibalds-next-big-thing/images/image-003-800.webp 800w, ../projects/archibalds-next-big-thing/images/image-003.webp 1920w" sizes="(max-width: 700px) 100vw, 700px" alt="Archibald’s Next Big Thing artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div></div>
-                <a class="pf-more" href="../projects/archibalds-next-big-thing/index.html">Full case study<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                <div class="pf-foot">
+                    <a class="pf-more" href="../projects/archibalds-next-big-thing/index.html">Full case study<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                    <div class="pf-lg pf-logos"><img class="lg" src="../assets/logos/dreamworks.webp" width="667" height="86" style="--r:0.56" alt="DreamWorks Animation" loading="lazy" decoding="async"><img class="lg" src="../assets/logos/titmouse.webp" width="350" height="122" style="--r:0.91" alt="Titmouse" loading="lazy" decoding="async"></div>
+                </div>
             </section>
             <section class="pf-proj" id="jam-van" aria-labelledby="h-jam-van">
                 <header class="pf-head">
@@ -580,13 +632,15 @@ html body .pf-logos img.lg{display:block;width:auto;max-width:none;height:calc(v
                         <h3 id="h-jam-van">Jam Van</h3>
                         <p class="pf-meta"><span>Design Generalist</span><span>Global Mechanic / YouTube Originals</span><span>2021</span></p>
                     </div>
-                    <div class="pf-lg pf-logos"><img class="lg" src="../assets/logos/youtube-originals.webp" width="605" height="95" style="--r:0.61" alt="YouTube Originals" loading="lazy" decoding="async"><img class="lg" src="../assets/logos/global-mechanic.webp" width="650" height="74" style="--r:0.52" alt="Global Mechanic" loading="lazy" decoding="async"></div>
                 </header>
                 <p class="pf-text">Built functional production layouts and multi-angle props for <b>Jam Van</b> from photography, custom textures and brushwork.</p>
                 <div class="pg-row"><div style="--a:1.7978"><img src="../projects/jam-van/images/image-001.webp" width="960" height="534" alt="Jam Van artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:1.7978"><img src="../projects/jam-van/images/image-002.webp" width="960" height="534" alt="Jam Van artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div></div>
                 <div class="pg-row"><div style="--a:1.7995"><img src="../projects/jam-van/images/image-003.webp" width="1400" height="778" srcset="../projects/jam-van/images/image-003-800.webp 800w, ../projects/jam-van/images/image-003.webp 1400w" sizes="(max-width: 700px) 100vw, 700px" alt="Jam Van artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:1.7972"><img src="../projects/jam-van/images/image-004.webp" width="1400" height="779" srcset="../projects/jam-van/images/image-004-800.webp 800w, ../projects/jam-van/images/image-004.webp 1400w" sizes="(max-width: 700px) 100vw, 700px" alt="Jam Van artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div></div>
                 <div class="pg-row"><div style="--a:1.7972"><img src="../projects/jam-van/images/image-005.webp" width="1400" height="779" srcset="../projects/jam-van/images/image-005-800.webp 800w, ../projects/jam-van/images/image-005.webp 1400w" sizes="(max-width: 700px) 100vw, 700px" alt="Jam Van artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:1.7972"><img src="../projects/jam-van/images/image-006.webp" width="1400" height="779" srcset="../projects/jam-van/images/image-006-800.webp 800w, ../projects/jam-van/images/image-006.webp 1400w" sizes="(max-width: 700px) 100vw, 700px" alt="Jam Van artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div></div>
-                <a class="pf-more" href="../projects/jam-van/index.html">Full case study<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                <div class="pf-foot">
+                    <a class="pf-more" href="../projects/jam-van/index.html">Full case study<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                    <div class="pf-lg pf-logos"><img class="lg" src="../assets/logos/youtube-originals.webp" width="605" height="95" style="--r:0.61" alt="YouTube Originals" loading="lazy" decoding="async"><img class="lg" src="../assets/logos/global-mechanic.webp" width="650" height="74" style="--r:0.52" alt="Global Mechanic" loading="lazy" decoding="async"></div>
+                </div>
             </section>
             <section class="pf-proj" id="plum-landing" aria-labelledby="h-plum-landing">
                 <header class="pf-head">
@@ -595,13 +649,15 @@ html body .pf-logos img.lg{display:block;width:auto;max-width:none;height:calc(v
                         <h3 id="h-plum-landing">Plum Landing</h3>
                         <p class="pf-meta"><span>Layout Artist</span><span>Global Mechanic / PBS Kids</span><span>2013 &amp; 2016</span></p>
                     </div>
-                    <div class="pf-lg pf-logos"><img class="lg" src="../assets/logos/pbs-kids.webp" width="266" height="155" style="--r:1.18" alt="PBS Kids" loading="lazy" decoding="async"><img class="lg" src="../assets/logos/global-mechanic.webp" width="650" height="74" style="--r:0.52" alt="Global Mechanic" loading="lazy" decoding="async"></div>
                 </header>
                 <p class="pf-text">Created the city for season 2 of <b>Plum Landing</b>: every building and reusable element, plus all of the episodic title cards.</p>
                 <div class="pg-row"><div style="--a:1.7778"><img src="../projects/plum-landing/images/image-001.webp" width="960" height="540" alt="Plum Landing artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:1.7787"><img src="../projects/plum-landing/images/image-002.webp" width="900" height="506" alt="Plum Landing artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div></div>
                 <div class="pg-row"><div style="--a:1.7766"><img src="../projects/plum-landing/images/image-003.webp" width="1400" height="788" srcset="../projects/plum-landing/images/image-003-800.webp 800w, ../projects/plum-landing/images/image-003.webp 1400w" sizes="(max-width: 700px) 100vw, 700px" alt="Plum Landing artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:1.7766"><img src="../projects/plum-landing/images/image-004.webp" width="1400" height="788" srcset="../projects/plum-landing/images/image-004-800.webp 800w, ../projects/plum-landing/images/image-004.webp 1400w" sizes="(max-width: 700px) 100vw, 700px" alt="Plum Landing artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div></div>
                 <div class="pg-row"><div style="--a:1.7978"><img src="../projects/plum-landing/images/image-005.webp" width="960" height="534" alt="Plum Landing artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:1.7978"><img src="../projects/plum-landing/images/image-006.webp" width="960" height="534" alt="Plum Landing artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div></div>
-                <a class="pf-more" href="../projects/plum-landing/index.html">Full case study<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                <div class="pf-foot">
+                    <a class="pf-more" href="../projects/plum-landing/index.html">Full case study<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                    <div class="pf-lg pf-logos"><img class="lg" src="../assets/logos/pbs-kids.webp" width="266" height="155" style="--r:1.18" alt="PBS Kids" loading="lazy" decoding="async"><img class="lg" src="../assets/logos/global-mechanic.webp" width="650" height="74" style="--r:0.52" alt="Global Mechanic" loading="lazy" decoding="async"></div>
+                </div>
             </section>
             <section class="pf-proj" id="the-ruff-ruffman-show" aria-labelledby="h-the-ruff-ruffman-show">
                 <header class="pf-head">
@@ -610,13 +666,15 @@ html body .pf-logos img.lg{display:block;width:auto;max-width:none;height:calc(v
                         <h3 id="h-the-ruff-ruffman-show">The Ruff Ruffman Show</h3>
                         <p class="pf-meta"><span>Primary Layout Artist</span><span>Global Mechanic / PBS Kids</span><span>2016</span></p>
                     </div>
-                    <div class="pf-lg pf-logos"><img class="lg" src="../assets/logos/pbs-kids.webp" width="266" height="155" style="--r:1.18" alt="PBS Kids" loading="lazy" decoding="async"><img class="lg" src="../assets/logos/global-mechanic.webp" width="650" height="74" style="--r:0.52" alt="Global Mechanic" loading="lazy" decoding="async"></div>
                 </header>
                 <p class="pf-text">Primary layout artist on <b>The Ruff Ruffman Show</b>, creating deliberately wonky layouts that avoid realistic perspective, plus the season&rsquo;s title cards.</p>
                 <div class="pg-row"><div style="--a:1.7778"><img src="../projects/the-ruff-ruffman-show/images/image-001.webp" width="1920" height="1080" srcset="../projects/the-ruff-ruffman-show/images/image-001-800.webp 800w, ../projects/the-ruff-ruffman-show/images/image-001.webp 1920w" sizes="(max-width: 700px) 100vw, 700px" alt="The Ruff Ruffman Show artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:1.7778"><img src="../projects/the-ruff-ruffman-show/images/image-002.webp" width="960" height="540" alt="The Ruff Ruffman Show artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div></div>
                 <div class="pg-row"><div style="--a:1.7766"><img src="../projects/the-ruff-ruffman-show/images/image-003.webp" width="1400" height="788" srcset="../projects/the-ruff-ruffman-show/images/image-003-800.webp 800w, ../projects/the-ruff-ruffman-show/images/image-003.webp 1400w" sizes="(max-width: 700px) 100vw, 700px" alt="The Ruff Ruffman Show artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:1.7778"><img src="../projects/the-ruff-ruffman-show/images/image-004.webp" width="960" height="540" alt="The Ruff Ruffman Show artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div></div>
                 <div class="pg-row"><div style="--a:1.7766"><img src="../projects/the-ruff-ruffman-show/images/image-005.webp" width="1400" height="788" srcset="../projects/the-ruff-ruffman-show/images/image-005-800.webp 800w, ../projects/the-ruff-ruffman-show/images/image-005.webp 1400w" sizes="(max-width: 700px) 100vw, 700px" alt="The Ruff Ruffman Show artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:1.7766"><img src="../projects/the-ruff-ruffman-show/images/image-006.webp" width="1400" height="788" srcset="../projects/the-ruff-ruffman-show/images/image-006-800.webp 800w, ../projects/the-ruff-ruffman-show/images/image-006.webp 1400w" sizes="(max-width: 700px) 100vw, 700px" alt="The Ruff Ruffman Show artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div></div>
-                <a class="pf-more" href="../projects/the-ruff-ruffman-show/index.html">Full case study<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                <div class="pf-foot">
+                    <a class="pf-more" href="../projects/the-ruff-ruffman-show/index.html">Full case study<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                    <div class="pf-lg pf-logos"><img class="lg" src="../assets/logos/pbs-kids.webp" width="266" height="155" style="--r:1.18" alt="PBS Kids" loading="lazy" decoding="async"><img class="lg" src="../assets/logos/global-mechanic.webp" width="650" height="74" style="--r:0.52" alt="Global Mechanic" loading="lazy" decoding="async"></div>
+                </div>
             </section>
             <section class="pf-proj" id="its-always-sunny-the-gang-goes-mobile" aria-labelledby="h-its-always-sunny-the-gang-goes-mobile">
                 <header class="pf-head">
@@ -625,12 +683,14 @@ html body .pf-logos img.lg{display:block;width:auto;max-width:none;height:calc(v
                         <h3 id="h-its-always-sunny-the-gang-goes-mobile">It&rsquo;s Always Sunny: The Gang Goes Mobile</h3>
                         <p class="pf-meta"><span>Layout Artist</span><span>East Side Games / FX</span><span>2019</span></p>
                     </div>
-                    <div class="pf-lg pf-logos"><img class="lg" src="../assets/logos/east-side-games.webp" width="279" height="169" style="--r:1.21" alt="East Side Games" loading="lazy" decoding="async"><img class="lg" src="../assets/logos/fx.webp" width="222" height="134" style="--r:1.2" alt="FX" loading="lazy" decoding="async"></div>
                 </header>
                 <p class="pf-text">Designed and built layouts in Adobe Animate for the game&rsquo;s Christmas campaign.</p>
                 <div class="pg-row"><div style="--a:1.6929"><img src="../projects/its-always-sunny-the-gang-goes-mobile/images/image-001.webp" width="1400" height="827" srcset="../projects/its-always-sunny-the-gang-goes-mobile/images/image-001-800.webp 800w, ../projects/its-always-sunny-the-gang-goes-mobile/images/image-001.webp 1400w" sizes="(max-width: 700px) 100vw, 700px" alt="It’s Always Sunny: The Gang Goes Mobile artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:1.7654"><img src="../projects/its-always-sunny-the-gang-goes-mobile/images/image-002.webp" width="1400" height="793" srcset="../projects/its-always-sunny-the-gang-goes-mobile/images/image-002-800.webp 800w, ../projects/its-always-sunny-the-gang-goes-mobile/images/image-002.webp 1400w" sizes="(max-width: 700px) 100vw, 700px" alt="It’s Always Sunny: The Gang Goes Mobile artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div></div>
                 <div class="pg-row"><div style="--a:2.5263"><img src="../projects/its-always-sunny-the-gang-goes-mobile/images/image-003.webp" width="1920" height="760" srcset="../projects/its-always-sunny-the-gang-goes-mobile/images/image-003-800.webp 800w, ../projects/its-always-sunny-the-gang-goes-mobile/images/image-003.webp 1920w" sizes="(max-width: 700px) 100vw, 700px" alt="It’s Always Sunny: The Gang Goes Mobile artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:1.6667"><img src="../projects/its-always-sunny-the-gang-goes-mobile/images/image-004.webp" width="1400" height="840" srcset="../projects/its-always-sunny-the-gang-goes-mobile/images/image-004-800.webp 800w, ../projects/its-always-sunny-the-gang-goes-mobile/images/image-004.webp 1400w" sizes="(max-width: 700px) 100vw, 700px" alt="It’s Always Sunny: The Gang Goes Mobile artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div></div>
-                <a class="pf-more" href="../projects/its-always-sunny-the-gang-goes-mobile/index.html">Full case study<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                <div class="pf-foot">
+                    <a class="pf-more" href="../projects/its-always-sunny-the-gang-goes-mobile/index.html">Full case study<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                    <div class="pf-lg pf-logos"><img class="lg" src="../assets/logos/east-side-games.webp" width="279" height="169" style="--r:1.21" alt="East Side Games" loading="lazy" decoding="async"><img class="lg" src="../assets/logos/fx.webp" width="222" height="134" style="--r:1.2" alt="FX" loading="lazy" decoding="async"></div>
+                </div>
             </section>
             <section class="pf-proj" id="trailer-park-boys-greasy-money" aria-labelledby="h-trailer-park-boys-greasy-money">
                 <header class="pf-head">
@@ -639,12 +699,14 @@ html body .pf-logos img.lg{display:block;width:auto;max-width:none;height:calc(v
                         <h3 id="h-trailer-park-boys-greasy-money">Trailer Park Boys: Greasy Money</h3>
                         <p class="pf-meta"><span>Character Outfit Designer</span><span>East Side Games</span><span>2020</span></p>
                     </div>
-                    <div class="pf-lg pf-logos"><img class="lg" src="../assets/logos/east-side-games.webp" width="279" height="169" style="--r:1.21" alt="East Side Games" loading="lazy" decoding="async"></div>
                 </header>
                 <p class="pf-text">Sketched and built symbolized vector character outfits for a summer content update.</p>
                 <div class="pg-row"><div style="--a:0.6111"><img src="../projects/trailer-park-boys-greasy-money/images/image-001.webp" width="1400" height="2291" srcset="../projects/trailer-park-boys-greasy-money/images/image-001-800.webp 800w, ../projects/trailer-park-boys-greasy-money/images/image-001.webp 1400w" sizes="(max-width: 700px) 100vw, 700px" alt="Trailer Park Boys: Greasy Money artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:0.6111"><img src="../projects/trailer-park-boys-greasy-money/images/image-002.webp" width="1400" height="2291" srcset="../projects/trailer-park-boys-greasy-money/images/image-002-800.webp 800w, ../projects/trailer-park-boys-greasy-money/images/image-002.webp 1400w" sizes="(max-width: 700px) 100vw, 700px" alt="Trailer Park Boys: Greasy Money artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div></div>
                 <div class="pg-row"><div style="--a:0.6111"><img src="../projects/trailer-park-boys-greasy-money/images/image-003.webp" width="1400" height="2291" srcset="../projects/trailer-park-boys-greasy-money/images/image-003-800.webp 800w, ../projects/trailer-park-boys-greasy-money/images/image-003.webp 1400w" sizes="(max-width: 700px) 100vw, 700px" alt="Trailer Park Boys: Greasy Money artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:0.6111"><img src="../projects/trailer-park-boys-greasy-money/images/image-004.webp" width="1400" height="2291" srcset="../projects/trailer-park-boys-greasy-money/images/image-004-800.webp 800w, ../projects/trailer-park-boys-greasy-money/images/image-004.webp 1400w" sizes="(max-width: 700px) 100vw, 700px" alt="Trailer Park Boys: Greasy Money artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div></div>
-                <a class="pf-more" href="../projects/trailer-park-boys-greasy-money/index.html">Full case study<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                <div class="pf-foot">
+                    <a class="pf-more" href="../projects/trailer-park-boys-greasy-money/index.html">Full case study<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                    <div class="pf-lg pf-logos"><img class="lg" src="../assets/logos/east-side-games.webp" width="279" height="169" style="--r:1.21" alt="East Side Games" loading="lazy" decoding="async"></div>
+                </div>
             </section>
 
             <section class="pf-proj" id="lionheart" aria-labelledby="h-lionheart">
@@ -654,12 +716,14 @@ html body .pf-logos img.lg{display:block;width:auto;max-width:none;height:calc(v
                         <h3 id="h-lionheart">Lionheart</h3>
                         <p class="pf-meta"><span>Creator</span><span>Original series in development</span><span>2007&ndash;present</span></p>
                     </div>
-                    
                 </header>
                 <p class="pf-text">An original animated series optioned by Atomic Cartoons (2011&ndash;2013, with YTV), pitched to Disney Animation and Nickelodeon, semi-finalist at Ottawa&rsquo;s &ldquo;Pitch This!&rdquo; and Nickelodeon&rsquo;s Intergalactic Shorts, and a winner at the 2020 Netflix Canada Pitch Day. Two scripts are finalized with co-writer Klara Woldenga.</p>
                 <div class="pg-row"><div style="--a:0.7728"><img src="../projects/lionheart/images/image-001.webp" width="1000" height="1294" alt="Lionheart artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:0.7728"><img src="../projects/lionheart/images/image-002.webp" width="1000" height="1294" alt="Lionheart artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div></div>
                 <div class="pg-row"><div style="--a:0.7728"><img src="../projects/lionheart/images/image-003.webp" width="1000" height="1294" alt="Lionheart artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div><div style="--a:0.7728"><img src="../projects/lionheart/images/image-004.webp" width="1000" height="1294" alt="Lionheart artwork" data-lb tabindex="0" loading="lazy" decoding="async"></div></div>
-                <a class="pf-more" href="../projects/lionheart/index.html">Full case study<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                <div class="pf-foot">
+                    <a class="pf-more" href="../projects/lionheart/index.html">Full case study<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                    
+                </div>
             </section>
 
             <section class="pf-contact" id="contact" aria-labelledby="contact-h">
