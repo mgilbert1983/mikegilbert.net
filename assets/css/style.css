@@ -341,3 +341,7 @@ html body .wrap > main > .pn > a.n > svg{transform:none}
   html body .rs-project-footer{height:auto;min-height:44px;padding:8px max(14px,env(safe-area-inset-left)) 8px 14px;gap:10px;border-radius:0}
   html body .rs-project-footer .rs-footer-copyright{white-space:normal;line-height:1.35}
 }
+/* Logo row (assets/logos): right-aligned, every logo sized to the same visual weight.
+   --lh is the base height; each logo's --r (from assets/logos/logos.json) balances wide wordmarks and square marks. */
+.co.logos{--lh:clamp(24px,2.8vw,40px);display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:clamp(18px,2.4vw,36px);margin-top:38px}
+html body .co.logos img.lg{display:block;width:auto;height:calc(var(--lh) * var(--r,1));max-width:none;object-fit:contain}
