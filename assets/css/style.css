@@ -128,9 +128,16 @@ nav a.on{--nc:var(--p,#0669e0)}
     transition:background-position .38s cubic-bezier(.65,0,.35,1),filter .2s ease .3s}
 }
 nav a:focus-visible{outline:none}
-/* current page: a short slanted blue tab after the label */
-nav a.on::after{content:"";position:absolute;right:-.2em;top:50%;width:.32em;height:.9em;transform:translateY(-50%) skewX(-45deg);background:var(--p,#0669e0);transition:opacity .2s}
-nav a.on:hover::after{opacity:0}
+/* star marker: shown on the current page and on hover; grows 7% and spins a full turn (ease-out) */
+nav a::after{content:"";position:absolute;top:50%;width:.72em;height:.72em;margin-top:-.38em;
+  background:url(../img/star.svg) center/contain no-repeat;opacity:0;transform:scale(.6) rotate(0deg);
+  transition:opacity .25s ease,transform .7s cubic-bezier(.16,1,.3,1)}
+nav a.on::after{opacity:1;transform:scale(1) rotate(0deg)}
+@media (hover:hover){nav a:hover::after,nav a:focus-visible::after{opacity:1;transform:scale(1.07) rotate(360deg)}}
+/* star sits inside the band, a space before the label; white while the band is over it */
+nav a{padding-left:2.25em;white-space:nowrap}
+nav a::after{left:1.05em}
+@media (hover:hover){nav a:hover::after,nav a:focus-visible::after{filter:brightness(0) invert(1)}}
 /* phone menu: items glide in along the diagonal */
 @keyframes mg-nav-in{from{opacity:0;transform:translate3d(-28px,22px,0)}to{opacity:1;transform:none}}
 nav.open a{animation:mg-nav-in .5s cubic-bezier(.2,.7,.2,1) both}
