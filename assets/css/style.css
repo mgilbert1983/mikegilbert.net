@@ -104,3 +104,9 @@ width: 100%;
     font-weight: bold;
     margin: 0 3px;
 }
+
+/* Home button rollover (matches the Ren & Stimpy page) */
+header .home img{transition:opacity .3s ease}
+header .home .hb-a{opacity:1}
+header .home .hb-b{opacity:0}
+@media (hover:hover){header .home:hover .hb-a,header .home:focus-visible .hb-a{opacity:0}header .home:hover .hb-b,header .home:focus-visible .hb-b{opacity:1}}

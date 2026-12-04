@@ -11,7 +11,7 @@ if(matchMedia('(hover:hover)').matches){
 document.addEventListener('mouseover',e=>{const a=e.target.closest&&e.target.closest('.ro[data-v]');if(!a||a.bad)return;let v=a.v;if(!v){v=a.v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.preload='none';v.onerror=()=>{a.bad=1;v.remove()};v.onplaying=()=>v.classList.add('p');v.src=a.dataset.v;a.append(v)}v.play().catch(()=>{})});
 document.addEventListener('mouseout',e=>{const a=e.target.closest&&e.target.closest('.ro[data-v]');if(a&&a.v&&!a.contains(e.relatedTarget))a.v.pause()});}
 let o,im,c,i,last;const L=()=>[...q('[data-lb]')];
-const go=d=>{const g=L();i=(i+d+g.length)%g.length;im.src=g[i].currentSrc||g[i].src;im.alt=g[i].alt;c.textContent=(i+1)+' / '+g.length};
+const go=d=>{const g=L();i=(i+d+g.length)%g.length;im.src=g[i].src||g[i].currentSrc;im.alt=g[i].alt;c.textContent=(i+1)+' / '+g.length};
 const cl=()=>{o.remove();document.body.classList.remove('lbo');last&&last.focus()};
 const op=n=>{last=document.activeElement;if(!o){o=document.createElement('div');o.id='lb';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Image viewer');
 o.innerHTML='<img alt=""><button class="x" aria-label="Close">&#10005;</button><button class="pv" aria-label="Previous image">&#8249;</button><button class="nx" aria-label="Next image">&#8250;</button><div class="c"></div>';im=o.firstChild;c=o.lastChild;
