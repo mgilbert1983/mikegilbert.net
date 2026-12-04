@@ -313,3 +313,19 @@ html body .rs-footer-social,html body .rs-footer-logo img{opacity:1;
 /* Footer copyright: a touch larger and heavier so it reads clearly on the blue bar */
 html body .rs-project-footer .rs-footer-copyright{font-family:Gotham,"Century Gothic",Montserrat,Arial,sans-serif;font-size:11px;font-weight:500;letter-spacing:.1em}
 @media (max-width:760px){html body .rs-project-footer .rs-footer-copyright{font-size:9px;letter-spacing:.06em}}
+/* Previous / next: space above, full-width light grey dashed divider */
+html body .wrap > main > .pn{margin-top:56px;padding-top:12px;border-top:1px dashed #c8c8c8}
+/* Previous / next arrows: slim rounded chevrons in site blue; on hover they grow 10% and turn darker blue */
+html body .wrap > main > .pn > a > svg{width:15px;height:28px;max-width:15px;justify-self:center;align-self:center;
+  background:#0669e0;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 28'%3E%3Cpath d='M3 3l9 11-9 11' fill='none' stroke='%23000' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 28'%3E%3Cpath d='M3 3l9 11-9 11' fill='none' stroke='%23000' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+  transition:transform .25s cubic-bezier(.2,.7,.2,1),background-color .22s ease}
+html body .wrap > main > .pn > a > svg path{display:none}
+html body .wrap > main > .pn > a.p > svg{transform:rotate(180deg)}
+html body .wrap > main > .pn > a.n > svg{transform:none}
+@media (hover:hover){
+  html body .wrap > main > .pn > a.p:hover > svg,html body .wrap > main > .pn > a.p:focus-visible > svg{transform:rotate(180deg) scale(1.1);background:#0148a0}
+  html body .wrap > main > .pn > a.n:hover > svg,html body .wrap > main > .pn > a.n:focus-visible > svg{transform:scale(1.1);background:#0148a0}
+}
+@media (max-width:560px){html body .wrap > main > .pn > a > svg{width:12px;height:22px;max-width:12px}}
