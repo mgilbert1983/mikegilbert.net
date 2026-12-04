@@ -129,3 +129,171 @@ nav.open a{animation:mg-nav-in .5s cubic-bezier(.2,.7,.2,1) both}
 nav.open a:nth-child(2){animation-delay:.05s}nav.open a:nth-child(3){animation-delay:.1s}
 nav.open a:nth-child(4){animation-delay:.15s}nav.open a:nth-child(5){animation-delay:.2s}nav.open a:nth-child(6){animation-delay:.25s}
 @media (prefers-reduced-motion:reduce){nav a{transition:none}nav.open a{animation:none}}
+
+/* ===== Site footer (same as the Ren & Stimpy page), shared by every page ===== */
+/* PROJECT FOOTER: COMPACT, MINIMAL FOOTER WITHIN THE PROJECT FRAME */
+.rs-project-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 2000px;
+    height: 40px;
+    min-height: 40px;
+    margin: 0;
+    padding: 4px 28px;
+    background: #0669e0;
+    color: #fff;
+}
+
+.rs-project-footer .rs-footer-copyright {
+    margin: 0;
+    padding: 0;
+    color: #fff;
+    text-align: left;
+    font-size: 10px;
+    line-height: 1.2;
+    font-weight: 400;
+}
+
+.rs-footer-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.rs-footer-social {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 22px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #fff;
+    text-decoration: none;
+    box-shadow: none;
+    transform: translateY(0) rotate(0) scale(1);
+    transition: transform .25s cubic-bezier(.2, .85, .25, 1.35),
+                color .2s ease, opacity .2s ease;
+}
+
+.rs-footer-social svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+    transition: transform .25s cubic-bezier(.2, .85, .25, 1.35);
+}
+
+.rs-footer-social.instagram svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.rs-footer-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    max-width: 90px;
+    max-height: 27px;
+    margin-left: 4px;
+    text-decoration: none;
+}
+
+.rs-footer-logo img {
+    display: block;
+    width: auto;
+    max-width: 90px;
+    max-height: 25px;
+    height: auto;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+    transition: filter .22s ease, transform .28s cubic-bezier(.2, .85, .25, 1.35);
+}
+
+@media (hover:hover) {
+    .rs-footer-social:hover {
+        color: #0148a0;
+        opacity: .95;
+        transform: translateY(-3px) rotate(-5deg) scale(1.13);
+    }
+
+    .rs-footer-social:hover svg {
+        transform: scale(1.08);
+    }
+
+    .rs-footer-logo:hover img {
+        filter: brightness(0) saturate(100%) invert(19%) sepia(83%) saturate(1914%) hue-rotate(197deg) brightness(91%) contrast(101%);
+        transform: translateY(-2px) scale(1.05);
+    }
+}
+
+.rs-footer-social:focus-visible,
+.rs-footer-logo:focus-visible {
+    outline: 1px solid rgba(255, 255, 255, .85);
+    outline-offset: 2px;
+}
+
+@media (max-width:760px) {
+    .rs-project-footer {
+        height: 40px;
+        min-height: 40px;
+        padding: 4px 12px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+    }
+
+    .rs-project-footer .rs-footer-copyright {
+        font-size: 8px;
+        white-space: nowrap;
+    }
+
+    .rs-footer-actions {
+        width: auto;
+        justify-content: flex-end;
+        flex-wrap: nowrap;
+        gap: 6px;
+    }
+
+    .rs-footer-social {
+        width: 19px;
+        height: 22px;
+    }
+
+    .rs-footer-social svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .rs-footer-logo {
+        max-width: 62px;
+        max-height: 22px;
+        margin-left: 2px;
+    }
+
+    .rs-footer-logo img {
+        max-width: 62px;
+        max-height: 21px;
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .rs-footer-social,
+    .rs-footer-logo img {
+        transition: none;
+    }
+}
+/* breathing room above the footer on category/about/contact pages (project pages keep project.css spacing) */
+.rs-project-footer{margin-top:clamp(20px,2.4vw,36px)}
