@@ -1,0 +1,24 @@
+name: Fetch album-design page HTML via proxies
+on:
+  push:
+    paths: [".github/workflows/fetch-album-html.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p site-html
+          UA="Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+          curl -sL -A "$UA" "https://mikegilbert.net/album-design" -o site-html/direct.html -w "direct %{http_code}\n" || true
+          curl -sL "https://web.archive.org/web/2026id_/https://mikegilbert.net/album-design" -o site-html/wayback.html -w "wayback %{http_code}\n" || true
+          curl -sL -H "X-Respond-With: html" -H "X-User-Agent: $UA" "https://r.jina.ai/https://mikegilbert.net/album-design" -o site-html/jina.html -w "jina %{http_code}\n" || true
+          ls -la site-html
+          for f in site-html/*.html; do echo "$f covers: $(grep -o 'project-cover' $f | wc -l)  sources: $(grep -o '<source' $f | wc -l)"; done
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add site-html && (git diff --cached --quiet || git commit -m "Fetch album-design HTML") && git push
