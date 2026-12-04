@@ -305,3 +305,8 @@ html body .rs-footer-social,html body .rs-footer-logo img{opacity:1;
   html body .rs-footer-social:hover,html body .rs-footer-social:focus-visible{color:#fff;opacity:.8}
   html body .rs-footer-logo:hover img,html body .rs-footer-logo:focus-visible img{filter:brightness(0) invert(1);opacity:.8}
 }
+/* Footer icons: lift and enlarge on hover, no twist */
+@media (hover:hover){html body .rs-footer-social:hover,html body .rs-footer-social:focus-visible{transform:translateY(-3px) scale(1.13)}}
+/* Footer copyright: a touch larger and heavier so it reads clearly on the blue bar */
+html body .rs-project-footer .rs-footer-copyright{font-family:Gotham,"Century Gothic",Montserrat,Arial,sans-serif;font-size:11px;font-weight:500;letter-spacing:.1em}
+@media (max-width:760px){html body .rs-project-footer .rs-footer-copyright{font-size:9px;letter-spacing:.06em}}
