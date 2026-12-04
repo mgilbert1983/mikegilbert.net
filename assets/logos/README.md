@@ -20,4 +20,4 @@ The row is styled in `assets/css/style.css` (`.co.logos`): right-aligned, with a
 
 1. Save a transparent, tightly cropped `.webp` here as `<key>.webp`.
 2. Add an entry to `logos.json`. Use `scale = sqrt(2.4 / (width / height))`, kept between 0.5 and 1.3.
-3. Add the same entry to the `var L = {...}` list in `index.html`.
+3. Upload both. The asset page reads `logos.json` directly (its built-in copy is only a fallback). Easiest: use Replace / Add on the asset page, then "Download changes" and drag the files onto GitHub.

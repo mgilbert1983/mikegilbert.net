@@ -58,3 +58,15 @@ q('main>*:nth-child(n+3):not(footer)').forEach(e=>{e.classList.add('rv');io.obse
   window.addEventListener("scroll",check,{passive:true});window.addEventListener("resize",check);
   window.addEventListener("load",check);check();
 })();
+
+/* Logo rows: take each logo's balance (--r) from the library list, so a replaced logo stays balanced on every page. */
+(function(){
+  var imgs=[].slice.call(document.querySelectorAll(".co.logos img.lg"));
+  if(!imgs.length||!window.fetch)return;
+  var me=document.currentScript&&document.currentScript.src||location.href;
+  fetch(new URL("../logos/logos.json",me).href).then(function(r){return r.ok?r.json():null}).then(function(m){
+    if(!m)return;
+    imgs.forEach(function(i){var f=i.getAttribute("src").split("/").pop().split("?")[0];
+      for(var k in m)if(m[k].file===f){i.style.setProperty("--r",m[k].scale);i.width=m[k].width;i.height=m[k].height;break}});
+  }).catch(function(){});
+})();

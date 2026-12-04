@@ -4,59 +4,168 @@
 <title>Logo assets | Mike Gilbert</title>
 <link rel="icon" href="../img/favicon.png">
 <link rel="stylesheet" href="../css/style.css">
+<script src="jszip.min.js" defer></script>
 <style>
 body{padding:clamp(16px,3vw,40px);max-width:1200px;margin:0 auto}
 h1{font-weight:900;font-size:clamp(22px,3vw,34px);letter-spacing:.06em;color:#0669e0;margin-bottom:.3em}
-.lead{color:#555;max-width:62ch;margin-bottom:28px;text-align:left}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
-.card{border:1px solid #e3e3e3;padding:14px;display:flex;flex-direction:column;gap:10px;cursor:pointer;transition:border-color .2s,box-shadow .2s;background:#fff}
+h2{font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px}
+.lead{color:#555;max-width:70ch;margin-bottom:22px;text-align:left}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.card{position:relative;border:1px solid #e3e3e3;padding:14px;display:flex;flex-direction:column;gap:8px;background:#fff;transition:border-color .2s,box-shadow .2s}
 .card:hover{border-color:#0669e0}
-.card.sel{border-color:#0669e0;box-shadow:inset 0 0 0 2px #0669e0}
-.card .pic{height:90px;display:flex;align-items:center;justify-content:center}
-.card .pic img{max-height:calc(52px * var(--r));max-width:100%;width:auto;height:auto}
+.card.sel{box-shadow:inset 0 0 0 2px #0669e0;border-color:#0669e0}
+.card.drag{border-style:dashed;border-color:#0669e0;background:#f2f7ff}
+.card.changed::after{content:"UPDATED";position:absolute;top:8px;right:8px;font:500 9px Gotham,Arial;letter-spacing:.14em;background:#0669e0;color:#fff;padding:3px 6px}
+.card.new::after{content:"NEW"}
+.pic{height:96px;display:flex;align-items:center;justify-content:center;cursor:pointer;background:repeating-conic-gradient(#f6f6f6 0 25%,#fff 0 50%) 0 0/14px 14px}
+.pic img{max-height:calc(52px * var(--r));max-width:92%;width:auto;height:auto}
 .card b{font-weight:500;font-size:13px;letter-spacing:.06em}
 .card code{font:500 11px/1.3 ui-monospace,Menlo,Consolas,monospace;color:#0669e0;letter-spacing:0}
-.bar{position:sticky;bottom:0;margin-top:26px;background:#fff;border-top:1px dashed #c8c8c8;padding:16px 0}
-.bar h2{font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.meta{font-size:10px;color:#999;letter-spacing:.06em}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.acts button{padding:6px 9px;font-size:10px}
+.add{border:2px dashed #c8c8c8;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;min-height:200px;color:#888;cursor:pointer;text-align:center;padding:14px}
+.add:hover,.add.drag{border-color:#0669e0;color:#0669e0;background:#f2f7ff}
+.add span{font-size:34px;line-height:1}
+.panel{margin-top:26px;border-top:1px dashed #c8c8c8;padding-top:18px}
 .prev{min-height:60px;border:1px solid #eee;padding:10px 14px;margin-bottom:10px}
 .prev .co.logos{margin-top:0}
-textarea{width:100%;height:84px;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;border:1px solid #ddd;padding:8px;resize:vertical}
-.btns{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
-button{font:500 12px Gotham,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;background:#0669e0;color:#fff;border:0;padding:10px 16px;cursor:pointer}
-button.ghost{background:#fff;color:#0669e0;box-shadow:inset 0 0 0 1px #0669e0}
-button:hover{background:#0148a0;color:#fff}
-label{font-size:12px;color:#555}
+textarea{width:100%;height:80px;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;border:1px solid #ddd;padding:8px;resize:vertical}
+.btns{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap;align-items:center}
+button,.btn{font:500 12px Gotham,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;background:#0669e0;color:#fff;border:0;padding:10px 16px;cursor:pointer;text-decoration:none;display:inline-block}
+button.ghost,.btn.ghost{background:#fff;color:#0669e0;box-shadow:inset 0 0 0 1px #0669e0}
+button:hover,.btn:hover{background:#0148a0;color:#fff}
+button:disabled{opacity:.4;cursor:default}
+label{font-size:12px;color:#555;display:inline-flex;align-items:center;gap:8px}
+label input[type=checkbox]{width:auto;margin:0;accent-color:#0669e0}
 select{font:12px Gotham,Arial,sans-serif;padding:6px}
+ol{padding-left:18px;color:#444;font-size:12px;line-height:1.8}
+.note{font-size:12px;color:#555}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;font-size:12px;padding:10px 16px;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
 </style></head>
 <body>
 <h1>LOGO ASSETS</h1>
-<p class="lead">Studio, network and client logos for the bottom of project pages. Click logos to build a row, then copy the HTML into a page. Every logo is pre-balanced, so any combination lines up the same way on every page. Files live in <code>assets/logos/</code>; the list is <code>assets/logos/logos.json</code>.</p>
+<p class="lead">Logos for the bottom of project pages. <b>Click a logo</b> to add it to a row. <b>Drag a new image onto a card</b> (or use Replace) to update it, or drop one on the dashed box to add a logo. PNG, JPG, WebP or SVG all work. White backgrounds are removed, the image is trimmed and balanced automatically.</p>
+<div class="tools">
+  <button id="dlAll" class="ghost">Download all logos (ZIP)</button>
+  <label><input type="checkbox" id="knock" checked> Remove white background on new images</label>
+</div>
 <div class="grid" id="grid"></div>
-<div class="bar">
+<input type="file" id="pick" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
+
+<div class="panel">
   <h2>Logo row</h2>
   <div class="prev"><div class="co logos" id="row"></div></div>
   <label>Page location <select id="depth"><option value="../../">Project page (projects/name/)</option><option value="../">Section page (about/, home/ ...)</option></select></label>
   <textarea id="out" readonly placeholder="Click logos above to build a row"></textarea>
   <div class="btns"><button id="copy">Copy HTML</button><button class="ghost" id="clear">Clear</button></div>
 </div>
+
+<div class="panel" id="pub">
+  <h2>Publish changes</h2>
+  <p class="note" id="pendingTxt">No changes yet. Replace or add a logo above and it will show here.</p>
+  <div class="btns"><button id="dlChanges" disabled>Download changes (ZIP)</button>
+  <a class="btn ghost" id="ghUp" href="https://github.com/mgilbert1983/mikegilbert.net/upload/main/assets/logos" target="_blank" rel="noopener">Open GitHub upload page</a></div>
+  <ol>
+    <li>Click <b>Download changes</b> and unzip it. It holds the new or updated logo files and an updated <code>logos.json</code>.</li>
+    <li>Click <b>Open GitHub upload page</b>. It opens the <code>assets/logos</code> folder.</li>
+    <li>Drag every file from the unzipped folder onto that page and click <b>Commit changes</b>. The live site updates in a few minutes.</li>
+  </ol>
+  <p class="note">Changes made here stay in this browser tab until you upload them; nothing is sent anywhere by this page.</p>
+</div>
+<div class="toast" id="toast"></div>
 <script>
-var L={"dreamworks": {"name": "DreamWorks Animation", "file": "dreamworks.webp", "width": 707, "height": 85, "scale": 0.54}, "titmouse": {"name": "Titmouse", "file": "titmouse.webp", "width": 350, "height": 122, "scale": 0.91}, "adult-swim": {"name": "Adult Swim", "file": "adult-swim.webp", "width": 340, "height": 64, "scale": 0.67}, "global-mechanic": {"name": "Global Mechanic", "file": "global-mechanic.webp", "width": 650, "height": 75, "scale": 0.53}, "netflix": {"name": "Netflix", "file": "netflix.webp", "width": 354, "height": 98, "scale": 0.82}, "bardel": {"name": "Bardel Entertainment", "file": "bardel.webp", "width": 129, "height": 148, "scale": 1.3}, "fx": {"name": "FX", "file": "fx.webp", "width": 223, "height": 135, "scale": 1.21}, "east-side-games": {"name": "East Side Games", "file": "east-side-games.webp", "width": 280, "height": 169, "scale": 1.2}, "youtube-originals": {"name": "YouTube Originals", "file": "youtube-originals.webp", "width": 606, "height": 95, "scale": 0.61}, "coast-animation": {"name": "Coast Animation", "file": "coast-animation.webp", "width": 153, "height": 148, "scale": 1.3}, "pbs-kids": {"name": "PBS Kids", "file": "pbs-kids.webp", "width": 270, "height": 158, "scale": 1.19}, "mtv": {"name": "MTV", "file": "mtv.webp", "width": 167, "height": 130, "scale": 1.3}, "paramount-plus": {"name": "Paramount+", "file": "paramount-plus.webp", "width": 203, "height": 130, "scale": 1.24}},sel=[];
-var g=document.getElementById("grid"),row=document.getElementById("row"),out=document.getElementById("out"),dep=document.getElementById("depth");
-function tag(k,pre){var v=L[k];return '<img class="lg" src="'+pre+'assets/logos/'+v.file+'" width="'+v.width+'" height="'+v.height+'" style="--r:'+v.scale+'" alt="'+v.name+'" loading="lazy" decoding="async">';}
-function render(){
-  row.innerHTML=sel.map(function(k){return tag(k,"../../").replace('src="../../','src="../../')}).join("").replace(/\.\.\/\.\.\/assets\/logos\//g,"");
-  out.value=sel.length?'<div class="co logos">'+sel.map(function(k){return tag(k,dep.value)}).join("")+'</div>':"";
-  [].forEach.call(g.children,function(c){c.classList.toggle("sel",sel.indexOf(c.dataset.k)>-1)});
+var FALLBACK={"dreamworks": {"name": "DreamWorks Animation", "file": "dreamworks.webp", "width": 707, "height": 85, "scale": 0.54}, "titmouse": {"name": "Titmouse", "file": "titmouse.webp", "width": 350, "height": 122, "scale": 0.91}, "adult-swim": {"name": "Adult Swim", "file": "adult-swim.webp", "width": 340, "height": 64, "scale": 0.67}, "global-mechanic": {"name": "Global Mechanic", "file": "global-mechanic.webp", "width": 650, "height": 75, "scale": 0.53}, "netflix": {"name": "Netflix", "file": "netflix.webp", "width": 354, "height": 98, "scale": 0.82}, "bardel": {"name": "Bardel Entertainment", "file": "bardel.webp", "width": 129, "height": 148, "scale": 1.3}, "fx": {"name": "FX", "file": "fx.webp", "width": 223, "height": 135, "scale": 1.21}, "east-side-games": {"name": "East Side Games", "file": "east-side-games.webp", "width": 280, "height": 169, "scale": 1.2}, "youtube-originals": {"name": "YouTube Originals", "file": "youtube-originals.webp", "width": 606, "height": 95, "scale": 0.61}, "coast-animation": {"name": "Coast Animation", "file": "coast-animation.webp", "width": 153, "height": 148, "scale": 1.3}, "pbs-kids": {"name": "PBS Kids", "file": "pbs-kids.webp", "width": 270, "height": 158, "scale": 1.19}, "mtv": {"name": "MTV", "file": "mtv.webp", "width": 167, "height": 130, "scale": 1.3}, "paramount-plus": {"name": "Paramount+", "file": "paramount-plus.webp", "width": 203, "height": 130, "scale": 1.24}};
+var L={},sel=[],changed={},target=null;
+var $=function(i){return document.getElementById(i)};
+function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove("on")},1800)}
+function src(k){return changed[k]?changed[k].url:L[k].file}
+function tag(k,pre){var v=L[k];return '<img class="lg" src="'+pre+'assets/logos/'+v.file+'" width="'+v.width+'" height="'+v.height+'" style="--r:'+v.scale+'" alt="'+v.name.replace(/"/g,"&quot;")+'" loading="lazy" decoding="async">'}
+function renderRow(){
+  $("row").innerHTML=sel.map(function(k){var v=L[k];return '<img class="lg" src="'+src(k)+'" style="--r:'+v.scale+'" alt="">'}).join("");
+  $("out").value=sel.length?'<div class="co logos">'+sel.map(function(k){return tag(k,$("depth").value)}).join("")+'</div>':"";
+  [].forEach.call(document.querySelectorAll(".card"),function(c){c.classList.toggle("sel",sel.indexOf(c.dataset.k)>-1)});
 }
-Object.keys(L).sort(function(a,b){return L[a].name.localeCompare(L[b].name)}).forEach(function(k){
-  var c=document.createElement("div");c.className="card";c.dataset.k=k;c.tabIndex=0;
-  c.innerHTML='<div class="pic"><img src="'+L[k].file+'" style="--r:'+L[k].scale+'" alt=""></div><b>'+L[k].name+'</b><code>'+k+'</code>';
-  c.onclick=c.onkeydown=function(e){if(e.type=="keydown"&&e.key!="Enter"&&e.key!=" ")return;e.preventDefault&&e.preventDefault();var i=sel.indexOf(k);i>-1?sel.splice(i,1):sel.push(k);render();};
-  g.appendChild(c);
-});
-dep.onchange=render;
-document.getElementById("clear").onclick=function(){sel=[];render();};
-document.getElementById("copy").onclick=function(){if(!out.value)return;out.select();try{navigator.clipboard.writeText(out.value)}catch(e){document.execCommand("copy")}this.textContent="Copied";var b=this;setTimeout(function(){b.textContent="Copy HTML"},1200);};
-render();
+function renderGrid(){
+  var g=$("grid");g.innerHTML="";
+  Object.keys(L).sort(function(a,b){return L[a].name.localeCompare(L[b].name)}).forEach(function(k){
+    var v=L[k],c=document.createElement("div");c.className="card"+(changed[k]?" changed"+(changed[k].isNew?" new":""):"");c.dataset.k=k;
+    c.innerHTML='<div class="pic" tabindex="0" title="Click to add to the row"><img src="'+src(k)+'" style="--r:'+v.scale+'" alt=""></div><b></b><code>'+k+'</code><span class="meta">'+v.width+' × '+v.height+' px</span><div class="acts"><button class="ghost" data-a="rep">Replace</button><button class="ghost" data-a="dl">Download</button></div>';
+    c.querySelector("b").textContent=v.name;
+    c.querySelector(".pic").onclick=function(){var i=sel.indexOf(k);i>-1?sel.splice(i,1):sel.push(k);renderRow()};
+    c.querySelector(".pic").onkeydown=function(e){if(e.key=="Enter"||e.key==" "){e.preventDefault();this.click()}};
+    c.querySelector('[data-a=rep]').onclick=function(){target=k;$("pick").click()};
+    c.querySelector('[data-a=dl]').onclick=function(){download(k)};
+    dropZone(c,function(f){process(f,k)});
+    g.appendChild(c);
+  });
+  var a=document.createElement("div");a.className="add";a.tabIndex=0;a.innerHTML='<span>+</span><b>Add a logo</b><small>Drop an image here or click</small>';
+  a.onclick=function(){target=null;$("pick").click()};dropZone(a,function(f){process(f,null)});g.appendChild(a);
+  renderRow();renderPending();
+}
+function dropZone(el,fn){
+  el.addEventListener("dragover",function(e){e.preventDefault();el.classList.add("drag")});
+  el.addEventListener("dragleave",function(){el.classList.remove("drag")});
+  el.addEventListener("drop",function(e){e.preventDefault();el.classList.remove("drag");var f=e.dataTransfer.files[0];if(f)fn(f)});
+}
+$("pick").onchange=function(){var f=this.files[0];this.value="";if(f)process(f,target)};
+function slug(s){return s.toLowerCase().replace(/&/g," and ").replace(/\+/g," plus").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+function loadImg(file){return new Promise(function(res,rej){var u=URL.createObjectURL(file),i=new Image();i.onload=function(){res(i)};i.onerror=rej;i.src=u})}
+function process(file,key){
+  if(!/^image\//.test(file.type)){toast("That file isn't an image");return}
+  var isNew=!key;
+  if(isNew){var nm=prompt("Name for this logo (for example: Cartoon Network)",file.name.replace(/\.[^.]+$/,"").replace(/[-_]+/g," "));if(!nm)return;key=slug(nm);
+    if(L[key]&&!confirm('"'+L[key].name+'" already exists. Replace it?'))return;}
+  loadImg(file).then(function(img){
+    var W=img.naturalWidth||600,H=img.naturalHeight||300;
+    if(file.type=="image/svg+xml"){var s=Math.max(1,800/Math.max(W,H));W=Math.round(W*s);H=Math.round(H*s)}
+    var c=document.createElement("canvas");c.width=W;c.height=H;var x=c.getContext("2d");x.drawImage(img,0,0,W,H);
+    var d=x.getImageData(0,0,W,H),p=d.data,i,opaque=true;
+    for(i=3;i<p.length;i+=4)if(p[i]<250){opaque=false;break}
+    if(opaque&&$("knock").checked)knockout(p,W,H);
+    var b=bbox(p,W,H);if(!b){toast("The image looks empty");return}
+    var cw=b[2]-b[0]+1,ch=b[3]-b[1]+1,maxH=300,sc=Math.min(1,maxH/ch),ow=Math.round(cw*sc),oh=Math.round(ch*sc);
+    x.putImageData(d,0,0);
+    var o=document.createElement("canvas");o.width=ow;o.height=oh;var ox=o.getContext("2d");ox.imageSmoothingQuality="high";ox.drawImage(c,b[0],b[1],cw,ch,0,0,ow,oh);
+    o.toBlob(function(blob){
+      if(!blob){toast("Couldn't convert that image");return}
+      var asp=ow/oh,scale=Math.round(Math.min(1.3,Math.max(.5,Math.sqrt(2.4/asp)))*100)/100;
+      var name=isNew?nm:L[key].name;
+      L[key]={name:name,file:key+".webp",width:ow,height:oh,scale:scale};
+      changed[key]={blob:blob,url:URL.createObjectURL(blob),isNew:isNew&&!FALLBACK[key]};
+      renderGrid();toast((isNew?"Added ":"Updated ")+name);
+    },"image/webp",.92);
+  }).catch(function(){toast("Couldn't read that image")});
+}
+function knockout(p,W,H){
+  var seen=new Uint8Array(W*H),q=[],n,i,x,y,isW=function(j){var o=j*4;return p[o]>=236&&p[o+1]>=236&&p[o+2]>=236};
+  for(x=0;x<W;x++){q.push(x,(H-1)*W+x)}for(y=0;y<H;y++){q.push(y*W,y*W+W-1)}
+  while(q.length){n=q.pop();if(seen[n]||!isW(n))continue;seen[n]=1;x=n%W;y=(n-x)/W;
+    if(x>0)q.push(n-1);if(x<W-1)q.push(n+1);if(y>0)q.push(n-W);if(y<H-1)q.push(n+W)}
+  for(i=0;i<W*H;i++)if(seen[i])p[i*4+3]=0;
+  for(i=0;i<W*H;i++){if(seen[i])continue;x=i%W;y=(i-x)/W;
+    if((x>0&&seen[i-1])||(x<W-1&&seen[i+1])||(y>0&&seen[i-W])||(y<H-1&&seen[i+W])){var o=i*4,l=Math.min(p[o],p[o+1],p[o+2]);p[o+3]=Math.min(p[o+3],Math.max(0,Math.round((255-l)*255/136)))}}
+}
+function bbox(p,W,H){var x0=W,y0=H,x1=-1,y1=-1,x,y;for(y=0;y<H;y++)for(x=0;x<W;x++)if(p[(y*W+x)*4+3]>8){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}return x1<0?null:[x0,y0,x1,y1]}
+function save(blob,name){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+function getBlob(k){return changed[k]?Promise.resolve(changed[k].blob):fetch(L[k].file).then(function(r){if(!r.ok)throw 0;return r.blob()})}
+function download(k){getBlob(k).then(function(b){save(b,L[k].file)}).catch(function(){var a=document.createElement("a");a.href=L[k].file;a.download=L[k].file;a.click()})}
+function json(){return JSON.stringify(L,null,2)}
+function zip(keys,name){
+  if(!window.JSZip){toast("Still loading, try again in a second");return}
+  var z=new JSZip();z.file("logos.json",json());
+  Promise.all(keys.map(function(k){return getBlob(k).then(function(b){z.file(L[k].file,b)})})).then(function(){return z.generateAsync({type:"blob"})}).then(function(b){save(b,name)}).catch(function(){toast("Download failed, try again")});
+}
+$("dlAll").onclick=function(){zip(Object.keys(L),"logos.zip")};
+$("dlChanges").onclick=function(){zip(Object.keys(changed),"logo-changes.zip")};
+function renderPending(){var k=Object.keys(changed);$("dlChanges").disabled=!k.length;
+  $("pendingTxt").textContent=k.length?(k.length+" change"+(k.length>1?"s":"")+" ready: "+k.map(function(x){return L[x].name}).join(", ")+"."):"No changes yet. Replace or add a logo above and it will show here."}
+$("depth").onchange=renderRow;
+$("clear").onclick=function(){sel=[];renderRow()};
+$("copy").onclick=function(){if(!$("out").value)return;var b=this;(navigator.clipboard?navigator.clipboard.writeText($("out").value):Promise.reject()).catch(function(){$("out").select();document.execCommand("copy")});b.textContent="Copied";setTimeout(function(){b.textContent="Copy HTML"},1200)};
+window.addEventListener("beforeunload",function(e){if(Object.keys(changed).length){e.preventDefault();e.returnValue=""}});
+fetch("logos.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){L=j}).catch(function(){L=JSON.parse(JSON.stringify(FALLBACK))}).then(renderGrid);
 </script>
 </body></html>
